@@ -155,8 +155,126 @@ body.amber .meter>span{background:repeating-linear-gradient(to right,#fad773 0px
  .setup-file{order:0}.setup-world{order:1}.setup-events{order:2}.setup-name{order:3}.setup-stats{order:4}
  .event-panel{order:0}.news-panel{order:1}.profile-panel{order:2}.relations-panel{order:3}
 }
+/* V2: protagonist terminal */
+#terminal{max-width:1560px;padding:20px 26px}
+.game-content{min-width:0}
+.intro-shell{min-height:calc(100dvh - 210px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 0}
+.intro-card{width:min(100%,510px);padding:36px 34px 30px;text-align:center;border:1px solid var(--line);box-shadow:0 0 50px #48d76c0b,inset 0 0 30px #18532b22;background:linear-gradient(145deg,#0c2115,#06150c);position:relative}
+.intro-card::before,.intro-card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--text);pointer-events:none}
+.intro-card::before{top:-2px;left:-2px;border-right:0;border-bottom:0}.intro-card::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.intro-sign{font-size:52px;line-height:1;color:var(--gold);text-shadow:0 0 20px #e8bf5833;margin-bottom:16px}
+.intro-kicker{color:var(--muted);font-size:12px;letter-spacing:.17em}
+.intro-card h2,.reveal-header h2{font-size:clamp(29px,4vw,41px);color:var(--strong);margin:10px 0 12px}
+.intro-card p{color:var(--muted);line-height:1.85;margin-bottom:28px}
+.intro-card form{text-align:left}
+.intro-card input{font-size:18px;min-height:52px;border-color:var(--line)}
+.intro-note{font-size:12px;color:var(--muted);margin-top:20px}
+.setup-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.setup-links button{background:transparent}
+.setup-bottom .setup-links{margin:0}
+.reveal-header{padding:22px 0 21px;text-align:center;position:relative;border-bottom:1px solid var(--line2);margin-bottom:18px;animation:appear .35s ease-out}
+.reveal-header h2{margin:7px 0;color:var(--gold)}
+.reveal-header button{margin-top:12px}
+.reveal-grid .panel{animation:appear .35s ease-out}
+.reveal-grid .setup-world{animation-delay:.07s}.reveal-grid .setup-events{animation-delay:.12s}
+.reveal-actions>*{flex-basis:155px;min-height:49px}
+.reveal-actions .reroll{border-style:dashed}
+.setup-name>h2{margin-bottom:10px}.setup-name .description{color:var(--text)}
+.status-line{padding:12px 0 13px;gap:12px}
+.time-readout{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center}
+.status-state{display:inline-flex;align-items:center;gap:7px;margin-left:0}
+.signal{width:7px;height:7px;border-radius:50%;background:var(--text);box-shadow:0 0 9px var(--text);display:inline-block}
+.signal.stopped{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.skip-key{color:var(--gold);border-color:var(--goldline)}
+.life-board{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1.28fr) minmax(0,.9fr);grid-template-areas:"identity diary news" "identity critical critical";grid-template-rows:minmax(0,1fr) auto;gap:14px;margin-top:16px;align-items:stretch}
+.life-board .panel{padding:14px 15px;min-width:0}
+.life-board .panel-head{margin-bottom:9px;padding-bottom:9px}
+.life-board .panel-head h2{color:var(--strong);font-size:18px}
+.identity-panel{grid-area:identity;display:flex;flex-direction:column}
+.identity-block{padding:5px 0 12px;border-bottom:1px solid var(--line2)}
+.identity-block h3{color:var(--gold);font-size:23px;line-height:1.3;margin-bottom:4px;overflow-wrap:anywhere}
+.identity-block p{font-size:14px;color:var(--strong)}
+.identity-block .fine{overflow-wrap:anywhere}
+.life-items{display:grid;gap:0}
+.life-item{padding:8px 0;border-bottom:1px solid var(--line2)}
+.life-item-top{display:grid;grid-template-columns:21px 2.15em minmax(0,1fr);gap:6px;align-items:baseline;font-size:13px;line-height:1.5}
+.life-icon{color:var(--muted);font-size:13px;border:1px solid var(--line2);text-align:center;line-height:20px}
+.life-label{color:var(--muted);font-weight:600}
+.life-item-top strong{font-size:13px;font-weight:500;color:var(--strong);overflow-wrap:anywhere}
+.life-mini-meter{height:4px;margin:5px 0 0 28px}
+.life-item p{margin:4px 0 0 28px;color:var(--muted);font-size:11.5px;line-height:1.5;overflow-wrap:anywhere}
+.talent-line{font-size:12px;padding:11px 0 8px;line-height:1.65;color:var(--text);overflow-wrap:anywhere}
+.talent-line span{color:var(--muted)}
+.text-button{width:100%;text-align:left;background:transparent!important;box-shadow:none!important;color:var(--muted);margin-top:auto;min-height:35px}
+.diary-panel{grid-area:diary;display:flex;flex-direction:column;min-height:0}
+.diary-list{min-width:0;overflow:auto;max-height:572px;scrollbar-width:thin;overscroll-behavior:contain;margin-bottom:10px}
+.diary-entry{position:relative;border-left:1px solid var(--line2);padding:10px 7px 14px 17px;margin-left:5px}
+.diary-entry::before{content:"";position:absolute;left:-4px;top:16px;width:7px;height:7px;border:1px solid var(--line);background:var(--screen);border-radius:50%}
+.diary-entry.latest::before{background:var(--text);box-shadow:0 0 9px #80f39c66}
+.diary-meta{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px;line-height:1.5}
+.diary-entry h3{font-size:16px;color:var(--strong);margin:5px 0 5px;line-height:1.4}
+.diary-entry.latest h3{color:var(--gold)}
+.diary-entry p{font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+.diary-mood{font-size:11px;color:var(--muted);margin-top:6px}
+.life-board .news-panel{grid-area:news;display:flex;flex-direction:column;min-height:0}
+.news-tabs{gap:4px;flex-wrap:wrap;overflow:visible}
+.news-tabs button{flex:1 0 auto;padding:3px 6px;font-size:11px;min-height:30px}
+.news-list{max-height:520px;overflow:auto}
+.news-item{display:block;padding:9px 2px 10px}
+.news-meta{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+.news-time,.news-kind{font-size:11px}
+.news-title{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.news-detail{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.critical-status{grid-area:critical;display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--goldline);background:linear-gradient(120deg,#22251088,#141b0b);padding:13px 16px;min-width:0}
+.critical-kicker{color:var(--gold);font-size:11px;letter-spacing:.08em}
+.critical-status h3{color:var(--gold);font-size:17px;line-height:1.4;margin:3px 0}
+.critical-status p{font-size:12px;color:var(--text);line-height:1.7}
+.critical-count{flex-shrink:0;display:grid;gap:3px;text-align:right;font-size:12px;color:var(--muted)}
+.game-nav{margin-top:14px;padding:8px 0 4px;border-top:1px solid var(--line2);border-bottom:0;justify-content:center;flex-wrap:wrap;gap:4px}
+.game-nav button{min-height:40px}
+footer{margin-top:12px}
+.diary-page{max-width:950px;margin-left:auto;margin-right:auto}
+.full-diary .diary-list,.full-news .news-list{max-height:none;overflow:visible}
+.full-diary .diary-entry{padding-bottom:20px}
+.full-diary .diary-entry p{font-size:15px}
+.world-page{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+.world-side{display:grid;gap:15px}
+.world-side .description{margin-top:9px}
+.critical-overlay{position:fixed;inset:0;z-index:50;background:#020903d9;backdrop-filter:blur(2px);display:grid;place-items:center;padding:20px;overflow:auto}
+.critical-modal{--text:#ebd39c;--muted:#bfa972;--strong:#fff1cc;--gold:#ffd974;--goldline:#b69249;width:min(890px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:26px 30px;border:1px solid var(--goldline);background:linear-gradient(135deg,#211d10,#100f08);box-shadow:0 0 0 4px #8e733315,0 12px 70px #000b;color:var(--text);animation:appear .2s ease-out}
+.critical-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--gold);font-size:12px;padding-bottom:12px;border-bottom:1px solid var(--goldline);letter-spacing:.06em}
+.critical-modal h2{font-size:clamp(24px,4vw,37px);margin:18px 0 10px;color:var(--gold);line-height:1.4}
+.critical-body{font-size:16px;line-height:1.9;overflow-wrap:anywhere}
+.critical-thought{padding:12px 16px;border-left:2px solid var(--goldline);background:#c6a45712;margin:21px 0;color:var(--strong)}
+.critical-thought p{margin-top:5px;line-height:1.9;font-size:15px}
+.critical-prompt{font-size:13px;color:var(--gold)}
+.critical-modal .choice-row{margin-top:9px}
+.critical-modal .choice{background:#292415;border:1px solid var(--goldline);color:var(--strong);min-height:88px}
+.critical-modal .choice:hover,.critical-modal .choice:focus-visible{background:#3c3014;border-color:var(--gold);color:var(--gold)}
+.critical-modal .event-foot{color:var(--muted)}
+body.amber .intro-card{background:#211905}
+body.amber .critical-modal,body.amber .critical-modal button{background:#21190b}
+@media(min-width:1200px){.life-board .identity-panel{min-height:680px}.life-board .diary-panel,.life-board .news-panel{max-height:615px}.life-board .diary-list,.life-board .news-list{flex:1;min-height:0;max-height:none}}
+@media(max-width:1120px){.life-board{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);grid-template-areas:"identity diary" "critical critical" "news news";grid-template-rows:auto}.life-board .news-list{max-height:360px}.life-board .diary-list{max-height:630px}.life-board .news-tabs{justify-content:flex-start}.life-board .news-tabs button{flex:0 0 auto;padding:5px 13px}.life-board .news-panel{order:unset}}
+@media(max-width:720px){
+ #terminal{margin:0;padding:13px 12px 19px;border:0;border-radius:0;min-height:100dvh}
+ .intro-shell{padding:35px 0;min-height:calc(100dvh - 180px)}.intro-card{padding:26px 18px}.intro-card .actions>*{flex:1 1 110px}.intro-card button,.setup-links button{min-height:44px}.intro-sign{font-size:43px}
+ .reveal-header{padding:18px 0 15px}.reveal-header h2{font-size:29px}
+ .setup-grid,.world-page{grid-template-columns:1fr}.setup-name{order:2}.setup-stats{order:3}.setup-events{order:1}.setup-right,.setup-left{display:contents}
+ .status-line{padding:9px 0}.time-readout{gap:4px 9px;flex-wrap:wrap}.status-date{font-size:17px}.status-state{font-size:11px}
+ .status-controls{display:grid;grid-template-columns:64px minmax(0,.75fr) minmax(0,1.5fr);width:100%;gap:5px}.status-controls button,.status-controls select{min-height:44px;white-space:normal;font-size:12px;padding:5px 6px}
+ .life-board{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "diary" "critical" "news";gap:12px;margin-top:12px;grid-template-rows:auto}
+ .life-board .panel{padding:13px 12px}.life-board .panel-head h2{font-size:17px}.life-board .panel-head small{font-size:11px}
+ .identity-block h3{font-size:22px}.life-item-top{font-size:14px;grid-template-columns:22px 2.2em minmax(0,1fr);gap:7px}.life-item-top strong{font-size:13px}.life-item p{font-size:12px;margin-left:29px}.life-item{padding:9px 0}
+ .life-board .diary-list,.life-board .news-list{max-height:435px}.diary-entry p{font-size:14px}.news-title{font-size:14px}.news-detail{font-size:12px}
+ .game-nav{position:sticky;bottom:0;z-index:15;background:var(--screen);justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:12px -12px 0;padding:7px 12px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -7px 20px #0005}
+ .game-nav button{min-height:44px;font-size:12px;padding:7px 9px;white-space:nowrap}.text-button{min-height:44px}.news-tabs button{min-height:38px}.critical-status{padding:12px;flex-wrap:wrap;gap:10px}.critical-count{display:flex;gap:10px;flex-wrap:wrap;text-align:left}
+ .critical-overlay{padding:10px}.critical-modal{max-height:calc(100dvh - 20px);padding:18px 16px}.critical-top{font-size:11px}.critical-modal h2{font-size:25px;margin-top:13px}.critical-body{font-size:15px}.critical-modal .choice-row{grid-template-columns:1fr}.critical-modal .choice{min-height:62px;font-size:15px}.critical-thought{margin:15px 0}.critical-thought p{font-size:14px}
+}
+@media(max-width:375px){.sub-brand{display:none}.life-item-top{gap:5px}.status-controls{grid-template-columns:53px minmax(0,.8fr) minmax(0,1.6fr)}.intro-card h2{font-size:27px}}
+@media(max-width:720px){#terminal{overflow:clip}}
 </style></head>
-<body><main id="terminal" aria-label="人生二周目"></main><div id="toast" role="status"></div><div id="overlay"></div><input type="file" id="import-file" accept=".json,application/json" hidden><script>/* RE:LIFE 1.0 – deterministic, entirely local agent-based simulation */
+<body><main id="terminal" aria-label="人生二周目"></main><div id="toast" role="status"></div><div id="overlay"></div><input type="file" id="import-file" accept=".json,application/json" hidden><script>/* RE:LIFE 2.0 – deterministic, entirely local agent-based simulation */
 const Engine = (() => {
 const clamp=(n,a=0,b=100)=>Math.min(b,Math.max(a,n));
 const random=s=>{let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0||1234567;return s.rng/4294967296};
@@ -239,9 +357,128 @@ function create(seed=(Math.random()*4294967295)>>>0){
  if(chance(s,.67))s.npcs.push(npc(s,'兄弟姊妹',rnd(s,1,10),rnd(s,60,88)));
  if(chance(s,.75))s.npcs.push(npc(s,'祖輩',rnd(s,50,76),rnd(s,61,88)));
  s.nextChoice=rnd(s,3,7);
+ return migrate(s);
+}
+function start(s,name){s.name=name.trim().slice(0,36)||personName(s);journal(s,'出生','你在'+s.birthCity+'出生，家境為'+s.family+'。','里程碑'); log(s,'身邊','新的生命誕生',s.name+'出生於'+s.birthCity+'。',true);log(s,'全球',s.world.label,s.world.description,true);writeDiary(s,'birth');return s;}
+function migrate(s){
+ if(s.schema!==2){
+  s.schema=2;s.diary=Array.isArray(s.diary)?s.diary:[];
+  s.legacyDecisions=s.decisions||0;s.decisions=0;s.playerDecisions=0;s.autoDecisions=0;s.routineDecisions=0;
+  s.life={lastMajor:-999,lastJobChange:s.income>0?s.month-36:-999,lastMove:-999,lastPartner:-999,lastMarriage:-999,lastRetire:-999,lastDiary:-999,nextDiary:s.month+1,married:false,rank:0,jobSatisfaction:65,loneliness:25,mood:Math.round(s.stats.happy),goal:'',goalSince:s.month,monthlyIncome:0,monthlyExpense:0,majorShock:null,healthAlert:-999,familyAlert:-999};
+  // Preserve a decision already presented in an old save; never silently take it away.
+  if(s.pending){s.pending.major=true;s.pending.legacy=true;s.pending.thought='這件事尚未作出決定。我需要想清楚下一步。';}
+  if(s.name&&s.month>0&&s.active)writeDiary(s,'migration');
+ }
  return s;
 }
-function start(s,name){s.name=name.trim().slice(0,36)||personName(s);journal(s,'出生','你在'+s.birthCity+'出生，家境為'+s.family+'。','里程碑'); log(s,'身邊','新的生命誕生',s.name+'出生於'+s.birthCity+'。',true);log(s,'全球',s.world.label,s.world.description,true);return s;}
+function getPartner(s){return s.npcs.find(p=>p.alive&&p.relation==='伴侶')||null}
+const familyMembers=s=>s.npcs.filter(p=>/父母|照顧者|祖輩|兄弟姊妹|子女/.test(p.relation));
+const average=xs=>xs.length?Math.round(xs.reduce((a,b)=>a+b,0)/xs.length):null;
+function goalFor(s){
+ const a=age(s);if(a<6)return '在安穩環境中成長';if(a<13)return '發掘興趣及建立友誼';if(a<18)return s.traits.includes('熱衷學習')?'探索學術方向':'尋找自己的發展方向';
+ if(a>=65)return s.traits.includes('重視家庭')?'與重要的人共度時光':'保有自主及生活樂趣';
+ if(s.wealth<0)return '改善財務及建立安全感';
+ if(s.stats.health<48)return '照顧健康及重整生活';
+ if(s.stats.stress>65)return '找回工作與生活的平衡';
+ if(s.traits.includes('重視家庭')||s.flags['家庭']>s.flags['工作'])return '建立穩定而有連結的家庭生活';
+ if(s.traits.includes('冒險')||s.traits.includes('好奇'))return '探索新機會與世界';
+ if(s.traits.includes('熱衷學習')||s.traits.includes('富想像力'))return '發展天賦及創造有價值的成果';
+ return s.income===0?'尋找合適的工作或學習機會':s.career<55?'累積專業經驗，建立穩定生活':'活出更有意義的人生';
+}
+function lifeStatus(s){
+ const l=s.life, a=age(s),family=familyMembers(s),living=family.filter(p=>p.alive),parents=living.filter(p=>/父母|照顧者/.test(p.relation)),kids=living.filter(p=>p.relation==='子女'),need=living.filter(p=>p.health<60||p.relation==='子女'&&p.months<216);
+ const partner=getPartner(s),friends=s.npcs.filter(p=>p.alive&&['朋友','同事'].includes(p.relation)),closeFriends=friends.filter(p=>p.close>=70);
+ const fscore=average(living.map(p=>p.close));const sameCity=partner&&partner.city===s.city;
+ const mood=l.mood>=76?'愉快而充實':l.mood>=57?(s.stats.stress>50?'期待但疲倦':'平靜、有盼望'):l.mood>=39?'焦慮、迷惘':'低落、孤單';
+ const financial=s.wealth<0?'負債中':a<18?'家庭資源':s.wealth>Math.max(1000,l.monthlyExpense*12)?'有一定儲備':l.monthlyIncome<l.monthlyExpense?'收支受壓':'收支尚可';
+ const careerLabel=a<18?s.role:s.role==='退休'?'已退休':s.income>0?(l.rank>=3?'資深':l.rank>=1?'經驗累積中':'初階')+' · '+s.role:'待業／進修';
+ return {mood,partner,goal:l.goal||goalFor(s),items:[
+ {key:'家庭',icon:'家',score:fscore,value:parents.length?'照顧者 '+parents.length+' 人'+(kids.length?' · 子女 '+kids.length+' 人':''):(living.length?'在世親屬 '+living.length+' 人':'暫無在世直系親屬'),detail:living.length?(fscore>=75?'關係親近，彼此有支持。':fscore>=50?'仍保持聯繫。':'關係較疏離。')+(need.length?' '+need.length+' 位親人需要照顧。':''):'家庭連結正隨人生改變。'},
+ {key:'愛情',icon:'♡',score:partner?partner.close:null,value:a<16?'尚未進入戀愛階段':partner?(l.married?'已婚':'伴侶關係')+' · '+partner.name:l.widowed?'曾失去伴侶':'單身',detail:partner?(partner.close>=80?'彼此親密、互相支持。':partner.close>=55?'關係尚穩，仍需溝通。':'相處出現摩擦。')+(!sameCity?' 目前異地生活。':''):a<16?'專注成長與友誼。':'目前沒有伴侶，仍可以擁有自己的生活。'},
+ {key:'事業',icon:'工',score:a<18?s.education:s.role==='退休'?null:l.jobSatisfaction,value:careerLabel,detail:a<18?'教育經驗 '+Math.round(s.education)+' · 技能 '+Math.round(s.stats.skill):s.income>0?'月入 '+fmt(l.monthlyIncome||s.income)+' CR'+(s.role==='退休'?'（退休收入）':' · 工作滿意度 '+Math.round(l.jobSatisfaction)): '正探索下一步的職業或學習方向。'},
+ {key:'財富',icon:'▤',score:a<18?null:clamp(50+(s.wealth/Math.max(1,l.monthlyExpense||250))*2+(l.monthlyIncome>=l.monthlyExpense?10:-15)),value:fmt(s.wealth)+' CR · '+financial,detail:a<18?'未成年，資源主要由家庭提供。':'月收入 '+fmt(l.monthlyIncome)+' · 支出 '+fmt(l.monthlyExpense)+' CR'+(s.wealth<0?' · 負債 '+fmt(-s.wealth)+' CR':'')},
+ {key:'健康',icon:'＋',score:s.stats.health,value:Math.round(s.stats.health)+' · '+(s.stats.health>=75?'良好':s.stats.health>=50?'需留意':'較脆弱'),detail:s.stats.stress>65?'長期壓力影響生活節奏。':a>=65?'年歲增長，身體變化更明顯。':'維持日常生活及休息。'},
+ {key:'情緒',icon:'☺',score:l.mood,value:Math.round(l.mood)+' · '+mood,detail:'幸福 '+Math.round(s.stats.happy)+' · 壓力 '+Math.round(s.stats.stress)+' · 孤獨感 '+Math.round(l.loneliness)},
+ {key:'社交',icon:'人',score:average(friends.map(p=>p.close)),value:friends.length+' 位朋友／同事 · '+closeFriends.length+' 位親近',detail:'聲望 '+Math.round(s.stats.reputation)+' · '+(friends.length?'人際網絡正在變化。':'社交圈仍在建立。')},
+ {key:'目標',icon:'◎',score:null,value:l.goal||goalFor(s),detail:'目標會隨人生經歷、價值觀與需要改變。'}
+ ]};
+}
+function updateLife(s){
+ const l=s.life,partner=getPartner(s),a=age(s),contacts=s.npcs.filter(p=>p.alive&&p.close>=65),near=contacts.filter(p=>p.city===s.city).length;
+ l.loneliness=clamp(l.loneliness+(near===0?2:near<2?.3:-.75)+(partner&&partner.close<45?.7:0));
+ let target=clamp(s.stats.happy-(s.stats.stress-20)*.38-l.loneliness*.18+(partner&&partner.close>75?4:0));
+ l.mood=clamp(l.mood*.73+target*.27);
+ if(a>=18&&s.income>0&&s.role!=='退休'){
+  l.jobSatisfaction=clamp(l.jobSatisfaction+(s.stats.stress>65?-.7:s.world.economy<35?-.4:.22)+(s.career>70?.15:0));
+  if(s.month-l.lastJobChange>18&&s.career>=20+l.rank*16&&l.rank<5&&chance(s,.085)){
+    l.rank++;s.income=Math.round(s.income*1.12);s.stats.stress=clamp(s.stats.stress+3);l.jobSatisfaction=clamp(l.jobSatisfaction+7);
+    log(s,'個人','你獲得職位晉升',s.role+' · 職級 '+(l.rank+1)+'。',true);journal(s,'職位晉升','薪酬及職責有所增加。','里程碑');
+  }
+ }
+ if(partner){
+  let change=partner.city!==s.city?-.6:s.stats.stress>70?-.58:s.stats.empathy>65?.35:.12;
+  if(chance(s,.14))change+=rnd(s,-3,3);partner.close=clamp(partner.close+change);
+  if(partner.close<42)s.stats.happy=clamp(s.stats.happy-.4);
+ }else if(l.married){l.married=false;l.widowed=true;}
+ const goal=goalFor(s);
+ if(!l.goal||s.month-l.goalSince>=12&&goal!==l.goal){l.goal=goal;l.goalSince=s.month;}
+}
+function thought(s,event){
+ const a=age(s),l=s.life,partner=getPartner(s);
+ if(a<6)return '（照顧者記錄）我們想為孩子作出最合適的安排，又不知道未來會有甚麼變化。';
+ if(event?.group==='遷徙')return partner?'我想把握新機會，但也不想讓'+partner.name+'承擔我沒有考慮到的代價。':'我對陌生地方感到期待，也擔心失去現在的連結。';
+ if(event?.group==='教育')return '我想把握能夠學習的機會，但也想保留自己喜歡的生活。';
+ if(event?.group==='職業')return s.income>0?'我珍惜已經累積的經驗，但也想知道另一條路會不會更適合我。':'我希望找到能維持生活、也讓自己成長的方向。';
+ if(event?.group==='家庭'||event?.group==='關係')return '我希望照顧自己的需要，也不想忽略真正重要的人。這不是容易的決定。';
+ if(event?.group==='世界')return '環境已經不同了。我需要在安全感與適應變化之間找到方向。';
+ if(s.stats.stress>60)return '最近有點疲倦。我不想只是為了完成責任，而忘記自己真正需要甚麼。';
+ if(s.traits.includes('冒險'))return '我對新的可能性感到好奇，但不能忽視它的代價。';
+ return '我想順著自己的價值觀作決定，同時保留未來的可能。';
+}
+const firstPerson=t=>String(t||'').replaceAll('你們','我們').replaceAll('你的','我的').replaceAll('你','我');
+function writeDiary(s,reason='routine',event=null,option=null,extra=''){
+ const l=s.life;if(!l)return;
+ const a=age(s),v=lifeStatus(s),recent=s.news.find(n=>n.kind==='身邊'&&n.date>=date(s,-6)),memory=s.journal.find(j=>j.age<=a-3&&['關係','決策','里程碑'].includes(j.type));
+ let title='',body='',kind=a<4?'照顧者記錄':'主人翁日記';
+ if(reason==='birth'){title='生命的開始';body='今天迎來了'+s.name+'。孩子出生在'+s.birthCity+'，我們期待給這個新生命一個安穩的家。';}
+ else if(reason==='migration'){title='重新整理生活';body=a<4?'孩子正在逐漸成長，我們按照生活需要調整照顧。':'我想重新整理自己一路走來的經歷。此刻，我在'+s.city+'，接下來仍有未知的日子。';}
+ else if(reason==='ending'){kind='人生回顧';title='最後的記錄';body='人生走到了終點。這段旅程留下了'+s.npcs.length+'段人物連結，以及許多無法重來的選擇。';}
+ else if(reason==='choice'&&event&&option){
+  title=event.title;body=a<4?'我們選擇了「'+option.label+'」，希望孩子能在合適的環境中成長。':a<8?'今天遇到一件新事情。我選了「'+option.label+'」。'+(s.stats.happy>65?'我很期待接下來的日子。':'我還需要一點時間適應。'):'我作出了決定：'+option.label+'。'+firstPerson(option.outcome)+(extra?' '+firstPerson(extra):'')+' '+thought(s,event);
+ }
+ else if(reason==='pending'&&event){title=event.title+'｜未決';body=thought(s,event);}
+ else if(a<4){title=pick(s,['成長的日常','照顧的節奏','家中的新生命']);body=pick(s,['孩子對身邊的聲音愈來愈有反應。','最近慢慢形成新的生活習慣。','我們留意孩子的成長與需要。'])+(recent?' 最近家中也有消息：'+recent.title+'。':' 我們希望孩子能健康成長。');}
+ else if(a<8){title=pick(s,['今天的小事','我想去看看','又長大了一點']);body=pick(s,['我喜歡和熟悉的人一起玩。','我今天又學到新東西。','外面的世界有很多我還不懂的事情。'])+(s.stats.happy>=65?' 我覺得開心。':' 我有一點不安，希望有人陪著我。');}
+ else{
+  const topics=[];
+  const partner=v.partner;
+  topics.push({title:'此刻的生活',body:'最近我的情緒是'+v.mood+'。'+(s.stats.stress>55?'我想慢下來，弄清楚自己為甚麼感到壓力。':'我希望記住這些平凡而真實的日子。')});
+  topics.push({title:'下一步的方向',body:'我現在最想做的是'+v.goal+'。'+(s.traits.includes('謹慎')?'我需要給自己足夠時間準備。':'我不想把所有可能性都排除在外。')});
+  if(a<18)topics.push({title:'我的成長',body:'我正在學習和探索自己的興趣，'+s.talents[0]+'似乎可以成為我的方向。'+(s.education>40?'我開始思考未來想走哪條路。':'還有很多事需要理解。')});
+  if(a>=18)topics.push({title:'工作與生活',body:s.income>0?'今天又想到自己作為'+s.role+'的生活。'+(l.jobSatisfaction>70?'工作有值得努力的地方。':'我在思考這份工作是否仍適合我。')+(s.stats.stress>50?'也許我需要留一些時間給自己。':'我希望保留工作之外的生活。'):'我仍在探索工作或學習的方向。'+(s.wealth<0?'經濟壓力令我有點焦慮。':'我希望找到值得投入的事。')});
+  if(partner)topics.push({title:'關於我們',body:'我和'+partner.name+(partner.city!==s.city?'現在並不在同一個地方。':'最近仍在共享生活。')+(partner.close>=75?'有些事情不需要說太多，也能理解彼此。':'我們需要更多時間聆聽彼此的需要。')+' 我想珍惜這段關係，也尊重彼此的選擇。'});
+  if(recent)topics.push({title:'身邊的人',body:'最近收到一個消息：'+recent.title+'。'+(recent.title.includes('離世')?'這讓我想起與對方相處的日子，原來有些告別並不容易。':'每個人都有自己的生活，我也想知道這些變化會帶來甚麼。')});
+  if(memory&&a>=15)topics.push({title:'想起以前',body:'我忽然想起'+memory.date+'的「'+memory.title+'」。'+pick(s,['那些經歷改變了我看事情的方式。','現在回望，當時的我並不知道後來會怎樣。','我或許不會作出完全相同的決定，但那是我走過的路。'])});
+  if(s.wealth<0||a>=18)topics.push({title:'生活的重量',body:'我的資產目前是'+fmt(s.wealth)+' CR。'+(s.wealth<0?'我不想逃避眼前的壓力，希望一步一步改善。':'我希望讓金錢服務於我的生活，而不是定義我自己。')});
+  if(s.news.some(n=>n.important&&n.kind==='重大'&&n.date>=date(s,-12)))topics.push({title:'時代的變化',body:'世界正處於「'+s.world.label+'」。我在'+s.city+'感受到生活環境正在改變。我希望自己可以逐步適應。'});
+  let pool=topics.filter(t=>!s.diary.slice(0,4).some(d=>d.title===t.title&&d.body===t.body));
+  let d=pick(s,pool.length?pool:topics);title=d.title;body=d.body;
+ }
+ if(s.diary[0]?.date===date(s)&&s.diary[0]?.title===title&&s.diary[0]?.body===body)return;
+ s.diary.unshift({date:date(s),age:a,title,body,kind,mood:v.mood,reason});if(s.diary.length>520)s.diary.pop();
+ l.lastDiary=s.month;l.nextDiary=s.month+rnd(s,a<6?4:2,a<6?8:6);
+}
+function autoOption(s,event){
+ let l=s.life,opts=event.options;const score=o=>{let n=0;for(let [k,v] of Object.entries(o.effect||{})){
+ const w=k==='health'?(100-s.stats.health)/22:k==='stress'?-1.35:k==='wealth'?(s.wealth<500?.018:.0025):k==='happy'?1.25:k==='relation'?1.4:k==='education'?(age(s)<22?1.4:.6):k==='career'?1.1:.8;n+=v*w;}
+ if(o.tag&&s.flags[o.tag])n+=Math.min(5,s.flags[o.tag]*.35);
+ if(s.traits.includes('重視家庭')&&['家庭','愛情'].includes(o.tag))n+=7;
+ if(s.traits.includes('冒險')&&['探索','遷居','創作'].includes(o.tag))n+=6;
+ if(s.traits.includes('謹慎')&&['安穩','節制','健康'].includes(o.tag))n+=6;
+ if(s.traits.includes('熱衷學習')&&['學習','研究'].includes(o.tag))n+=6;
+ if(s.traits.includes('富想像力')&&['創作','探索'].includes(o.tag))n+=6;
+ return n+(random(s)-.5)*5;};return score(opts[0])>=score(opts[1])?0:1;
+}
 function stat(s,e){
  for(let k in e){let v=e[k];if(k in s.stats)s.stats[k]=clamp(s.stats[k]+v); else if(k==='wealth')s.wealth=clamp(s.wealth+v,-500000,100000000);else if(k==='education')s.education=clamp(s.education+v,0,100);else if(k==='career')s.career=clamp(s.career+v,0,100);else if(k==='income')s.income=Math.max(0,s.income+v);else if(k==='relation'){let person=s.npcs.find(x=>x.id===s.pending?.npcId)||s.npcs.filter(x=>x.alive).sort((a,b)=>b.close-a.close)[0];if(person&&person.alive)person.close=clamp(person.close+v);}}
 }
@@ -286,7 +523,7 @@ ev('mid-health','中年','身體發出的訊號','你注意到自己需要更規
 ev('mid-family','中年','家庭的新階段','身邊人的生活開始改變，你與家庭的關係也需要重新調整。',[opt('主動安排相聚及交流',{relation:8,empathy:4,happy:4},'互相理解成為新的家庭基礎。','家庭'),opt('尊重彼此的獨立生活',{will:4,stress:-2,happy:3},'你在關係中保留彼此空間。','獨立')]),
 ev('mid-community','中年','社區的責任','社區組織希望你協助一項長期改善計劃。',[opt('參與協調與規劃',{reputation:8,empathy:5,stress:4},'你將人生經驗投入社區。','社群'),opt('成為支持者但不承擔管理',{wealth:-140,happy:4,stress:-2},'你按自己的能力支持計劃。')]),
 ev('mid-study','中年','再次成為學生','你發現一個從未接觸的知識領域。',[opt('正式開始學習',{intellect:6,education:6,wealth:-300,happy:5},'你證明學習並不受年齡限制。','學習'),opt('以日常興趣慢慢探索',{skill:4,happy:5,stress:-2},'你找到低壓力的探索方式。')]),
-ev('old-retire','晚年','生活的新篇章','你開始考慮如何安排工作以外的時間。',[opt('逐步退休，享受生活',{health:5,happy:8,stress:-6,career:-2},'你把更多時間放回生活本身。','退休'),opt('保留部分有意義的工作',{reputation:4,skill:3,happy:3,stress:2},'你維持與工作的連結。','工作')],s=>s.role!=='退休'),
+ev('old-retire','晚年','生活的新篇章','你開始考慮如何安排工作以外的時間。',[opt('逐步退休，享受生活',{health:5,happy:8,stress:-6,career:-2},'你把更多時間放回生活本身。','退休'),opt('保留部分有意義的工作',{reputation:4,skill:3,happy:3,stress:2},'你維持與工作的連結。','工作')],s=>s.role!=='退休'&&s.income>0&&s.month-s.life.lastRetire>=60),
 ev('old-memory','晚年','寫下這一生','有人邀請你記錄曾經歷的時代及家庭故事。',[opt('整理回憶並分享',{reputation:5,empathy:5,happy:4},'你的經驗成為後輩理解時代的一部分。','傳承'),opt('保留私人日記給自己',{happy:5,stress:-3},'你選擇用自己的方式回顧生活。','內省')]),
 ev('old-social','晚年','新的日常','一個社區活動讓你有機會認識新朋友。',[opt('定期參與活動',{empathy:4,happy:7,health:3},'新的關係讓日常變得豐富。','社群'),opt('維持安靜而規律的生活',{health:5,stress:-4,happy:3},'你保有舒適的個人節奏。','安穩')]),
 ev('old-home','晚年','居住安排','你需要考慮未來生活是否需要更方便的支援。',[opt('與家人或社區商量支援安排',{relation:6,health:5,wealth:-350},'你建立了更可靠的生活支持。','家庭'),opt('調整現居空間維持自主',{will:5,health:4,wealth:-420},'你改善了熟悉的生活環境。','獨立')]),
@@ -329,7 +566,7 @@ function worldNews(s){
    let event=pick(s,CRISES.filter(c=>!s.worldEvents.slice(-3).some(e=>e.name===c[0])));
    worldAdjust(s,event[2]);s.world.label=event[3];s.world.description=event[1];
    s.worldEvents.push({year:Number(date(s).slice(0,4)),name:event[0],detail:event[1]});
-   log(s,'重大',event[0],event[1],true);journal(s,event[0],event[1],'世界');
+   log(s,'重大',event[0],event[1],true);journal(s,event[0],event[1],'世界');if(Object.values(event[2]).some(v=>v<=-12))s.life.majorShock={name:event[0],detail:event[1],date:date(s),month:s.month};
  }
 }
 function simulateNPC(s){
@@ -364,24 +601,55 @@ function jobOptions(s){
 }
 function dynamic(s){
  let a=age(s),d=[],living=s.npcs.filter(p=>p.alive),person=living.length?pick(s,living):null;
- if(a>=18&&(s.income===0&&s.role!=='退休'||chance(s,.28)&&a<67)){
+ if(a>=18&&a<67&&s.role!=='退休'&&(s.income===0||s.month-s.life.lastJobChange>=48&&s.month-s.life.lastMajor>=30&&chance(s,.20))){
   const ops=jobOptions(s);d.push({id:'job-'+ops.map(o=>o.job).join('|'),group:'職業',title:s.income?'新的工作邀請':'投入職場',body:s.city+'的工作市場正在變動。兩份機會來到面前，選擇會影響你的收入、能力與生活節奏。',options:ops,weight:s.income===0?7:2});
  }
  if(a>=5&&a<20&&chance(s,.35)){const p=pick(s,living.filter(n=>n.relation==='朋友'||n.relation==='兄弟姊妹').length?living.filter(n=>n.relation==='朋友'||n.relation==='兄弟姊妹'):living);if(p)d.push({id:'friend-'+p.id+'-'+Math.floor(a/3),group:'關係',title:'和'+p.name+'的約定',body:p.name+'（'+p.relation+'）邀請你一起參加'+pick(s,['學習小組','社區活動','創作計劃','興趣聚會'])+'，你原本已有自己的安排。',npcId:p.id,options:[opt('履行約定，一同參加',{relation:8,empathy:4,happy:4},'你和'+p.name+'建立了一段新的共同經歷。','社群'),opt('坦誠交談，另約時間',{relation:2,will:4,skill:3},'你維持自己的計劃，也向對方說明原因。','獨立')],weight:2});}
  if(a>=18&&person&&chance(s,.62))d.push({id:'rel-'+person.id+'-'+Math.floor(a/4),group:'關係',title:person.name+'的近況',body:person.name+'（'+person.relation+'）最近'+(person.health<60?'需要更多生活支援':'正在重新安排工作與生活')+'。你可以選擇如何與對方維持連結。',npcId:person.id,options:[opt('主動安排見面並了解需求',{relation:8,empathy:5,stress:2,wealth:-65},'你花時間了解'+person.name+'真正需要的支援。','家庭'),opt('保持聯絡並協商可行安排',{relation:4,will:3,stress:-2},'你與對方找到較易持續的互動方式。','合作')],weight:2});
- if(a>=19&&a<68&&!living.some(p=>p.relation==='伴侶')&&chance(s,.28)){
+ if(a>=19&&a<68&&!living.some(p=>p.relation==='伴侶')&&s.month-s.life.lastPartner>=30&&s.month-s.life.lastMajor>=20&&chance(s,.24)){
  let p=addFriendCandidate(s);d.push({id:'partner-'+Math.floor(a/4),group:'關係',title:'一段可能的新關係',body:'你認識了'+p.name+'。你們在相處中逐漸發現共同的興趣，是否嘗試更深入了解彼此？',options:[{...opt('在雙方同意下嘗試建立親密關係',{empathy:5,happy:6},'你選擇讓關係慢慢發展。','愛情'),newPerson:p},{...opt('維持朋友，專注現在的生活',{will:4,happy:3},'你尊重彼此的步伐。','獨立'),newPerson:{...p,relation:'朋友'}}],weight:2});}
- if(a>=24&&a<55&&living.some(p=>p.relation==='伴侶')&&s.npcs.filter(p=>p.relation==='子女').length<3&&chance(s,.12)){
+ if(a>=24&&a<55&&living.some(p=>p.relation==='伴侶'&&p.close>=65)&&s.month-s.life.lastMajor>=30&&s.npcs.filter(p=>p.relation==='子女').length<3&&chance(s,.16)){
  d.push({id:'family-child-'+Math.floor(a/5),group:'家庭',title:'家庭的未來',body:'你和伴侶正在討論是否準備好迎接新的家庭成員。這將長期改變日常生活。',options:[{...opt('共同準備迎接下一代',{wealth:-650,stress:4,happy:5,relation:4},'你們開始規劃共同照顧的責任。','家庭'),child:true},opt('暫時維持現有生活安排',{stress:-3,happy:3,will:3},'你們尊重各自的步伐。','安穩')],weight:2});}
- if(a>=15&&chance(s,.24)){let li=rnd(s,0,locs.length-1),l=locs[li];if(l[0]!==s.city)d.push({id:'move-'+l[0]+'-'+Math.floor(a/5),group:'遷徙',title:'前往'+l[0]+'的機會',body:pick(s,['一個跨地區培訓計劃','新的居住安排','遠方的工作與合作網絡'])+'令你有機會前往'+l[0]+'。當地生活方式與現在有所不同。',options:[{...opt('展開新的旅程',{wealth:-360,will:5,stress:4,skill:3},'你開始適應'+l[0]+'的生活。','遷居'),move:li},opt('留在'+s.city+'，維持原有連結',{happy:4,relation:5,stress:-2},'你繼續在熟悉的社群生活。','家庭')],weight:2});}
- if(a>=55&&s.income>0&&s.role!=='退休'&&chance(s,.28))d.push({id:'retire-'+Math.floor(a/3),group:'職業',title:'工作與退休的選擇',body:'你正在考慮是否減少工作量，把更多時間用於自己重視的事情。',options:[{...opt('逐步退休，享受新的生活',{health:5,happy:6,stress:-5},'你開始新的退休階段。','退休'),retire:true},opt('繼續工作，重整日程',{career:4,happy:3,stress:-2},'你保持職業連結，調整工作節奏。','工作')],weight:3});
+ if(a>=18&&s.month-s.life.lastMove>=84&&s.month-s.life.lastMajor>=30&&chance(s,.14)){let li=rnd(s,0,locs.length-1),l=locs[li];if(l[0]!==s.city)d.push({id:'move-'+l[0]+'-'+Math.floor(a/5),group:'遷徙',title:'前往'+l[0]+'的機會',body:pick(s,['一個跨地區培訓計劃','新的居住安排','遠方的工作與合作網絡'])+'令你有機會前往'+l[0]+'。當地生活方式與現在有所不同。',options:[{...opt('展開新的旅程',{wealth:-360,will:5,stress:4,skill:3},'你開始適應'+l[0]+'的生活。','遷居'),move:li},opt('留在'+s.city+'，維持原有連結',{happy:4,relation:5,stress:-2},'你繼續在熟悉的社群生活。','家庭')],weight:2});}
+ if(a>=55&&s.income>0&&s.role!=='退休'&&s.month-s.life.lastRetire>=60&&chance(s,.28))d.push({id:'retire-'+Math.floor(a/3),group:'職業',title:'工作與退休的選擇',body:'你正在考慮是否減少工作量，把更多時間用於自己重視的事情。',options:[{...opt('逐步退休，享受新的生活',{health:5,happy:6,stress:-5},'你開始新的退休階段。','退休'),retire:true},opt('繼續工作，重整日程',{career:4,happy:3,stress:-2},'你保持職業連結，調整工作節奏。','工作')],weight:3});
+ // Childhood landmarks are not forced at fixed ages; available opportunities and family circumstances matter.
+ if(a>=7&&a<=14&&!s.used['school-path']&&s.education>=16&&s.month-s.life.lastMajor>=18&&chance(s,.22)){
+  const talent=s.talents[0];
+  d.push({id:'school-path',group:'教育',title:'學習道路的分岔',body:'學校留意到你在「'+talent+'」方面的潛質。家人希望你參與較密集的學習安排，但你也珍惜現在的朋友及興趣。',major:true,options:[opt('選擇集中培養天賦的學習安排',{education:12,skill:8,stress:5,wealth:-180},'你進入新的學習環境，亦需要適應更多要求。','學習'),opt('維持現有環境，自主探索興趣',{happy:6,empathy:5,will:4,education:4},'你延續熟悉的生活與友誼，探索更廣闊的興趣。','獨立')],weight:5});
+ }
+ if(a>=3&&a<16&&s.life.majorShock&&s.world.stability<48&&s.month-s.life.lastMajor>=18){
+  const li=rnd(s,0,locs.length-1),destination=locs[li];
+  if(destination[0]!==s.city)d.push({id:'family-relocate-'+s.life.majorShock.date,group:'家庭',title:'家人的去留',body:s.life.majorShock.name+'令家庭生活承受壓力。照顧者正在考慮搬往'+destination[0]+'尋求更穩定的生活。',major:true,options:[{...opt('與家庭一起遷往新的地方',{wealth:-250,will:4,stress:5,education:2},'全家開始適應另一個社區。','遷居'),move:li,familyMove:true},opt('留在原居地，與社區互相支援',{empathy:7,relation:5,stress:3},'家庭留在熟悉的環境，一同應對變化。','家庭')],weight:8});
+ }
+ const partner=getPartner(s);
+ if(partner&&!s.life.married&&partner.close>=75&&a>=20&&s.month-s.life.lastPartner>=24&&s.month-s.life.lastMarriage>=36&&s.month-s.life.lastMajor>=18&&chance(s,.30))d.push({id:'marriage-'+partner.id,group:'家庭',title:'共同生活的承諾',body:'你與'+partner.name+'已建立穩定關係。雙方開始討論是否正式結婚，或保留現有的相處方式。',npcId:partner.id,major:true,options:[{...opt('在雙方同意下結婚',{relation:8,happy:5,wealth:-500},'你們決定建立共同的家庭生活。','愛情'),marry:true},opt('暫不結婚，繼續相伴',{relation:3,happy:3,will:3},'你們選擇不急於改變關係形式。','安穩')],weight:5});
+ if(partner&&partner.close<42&&s.month-s.life.lastMajor>=18&&chance(s,.40))d.push({id:'relationship-crisis-'+partner.id+'-'+Math.floor(a/3),group:'關係',title:'感情的十字路口',body:'你與'+partner.name+'的關係出現持續摩擦。雙方需要認真考慮如何走下去。',npcId:partner.id,major:true,options:[opt('嘗試重新溝通與修復',{relation:12,stress:3,empathy:5},'你們願意嘗試理解彼此，但修復需要時間。','愛情'),{...opt('在尊重彼此下和平分開',{happy:-6,stress:-3,will:5},'你們選擇分開生活，並重新理解自己的需要。','獨立'),separate:true}],weight:7});
+ if(a>=18&&s.stats.health<43&&s.month-s.life.healthAlert>=36)d.push({id:'health-crossroad-'+Math.floor(a/3),group:'健康',title:'健康警訊',body:'長期的健康狀況令你不得不考慮改變生活安排。你可以暫時減少工作負擔，或與支援網絡協調，逐步調整。',major:true,options:[opt('優先照顧身體，減少工作責任',{health:9,stress:-8,wealth:-350,career:-4},'你把健康放在優先位置，逐步調整生活。','健康'),opt('與家人及專業支援協調，逐步調整',{health:6,stress:-5,relation:6,wealth:-180},'你建立可持續的支援安排。','家庭')],weight:10});
+ const sick=living.find(p=>/父母|照顧者|子女/.test(p.relation)&&p.health<42);
+ if(sick&&a>=18&&s.month-s.life.familyAlert>=36)d.push({id:'care-critical-'+sick.id+'-'+Math.floor(a/3),group:'家庭',title:sick.name+'需要長期照顧',body:sick.name+'近期的健康狀況影響日常，需要較長期的照顧安排。你要在不同責任之間取得平衡。',npcId:sick.id,major:true,options:[opt('調整工作，親身分擔照顧',{relation:12,empathy:5,career:-3,wealth:-240,stress:6},'你增加照顧時間，亦需要面對工作與休息的取捨。','家庭'),opt('與家人共建專業支援安排',{relation:7,wealth:-450,stress:-3,empathy:3},'你們協力安排合適的照顧支援。','合作')],weight:9});
+ if(s.life.majorShock&&a>=16&&s.month-s.life.lastMajor>=12)d.push({id:'shock-'+s.life.majorShock.date+'-'+s.life.majorShock.name,group:'世界',title:'時代的重大轉折',body:s.life.majorShock.name+'改變了'+s.city+'的生活條件，'+s.life.majorShock.detail+' 你需要重新安排未來。',major:true,options:[opt('優先建立生活保障與互助網絡',{health:4,wealth:150,empathy:7,stress:2},'你將重心放在生活保障，並與身邊的人合作。','家庭'),opt('投入新技能與轉型機會',{skill:9,career:3,wealth:-250,stress:5},'你嘗試在變動中找到新的發展方向。','探索')],weight:10});
  return d;
 }
 function addFriendCandidate(s){return {name:personName(s),relation:'伴侶',months:Math.max(18,age(s)+rnd(s,-3,4))*12,alive:true,close:rnd(s,65,84),health:rnd(s,65,95),job:pick(s,JOBS),city:s.city,trait:pick(s,TRAITS),last:s.month};}
+function isMajor(s,t){
+ const a=age(s),l=s.life;
+ if(t.major||t.id==='old-retire')return true;
+ if(t.id.startsWith('job-')||t.id.startsWith('partner-')||t.id.startsWith('family-child-')||t.id.startsWith('move-')||t.id.startsWith('retire-'))return true;
+ if(t.id==='teen-study'&&a>=15&&!s.used[t.id])return true;
+ if(t.id==='adult-edu'&&a>=18&&s.education<55&&s.month-l.lastMajor>=30&&!s.used[t.id])return true;
+ return false;
+}
 function chooseEvent(s){
  const a=age(s),stage=a<6?'幼年':a<13?'童年':a<18?'青年':a<40?'成年':a<60?'中年':'晚年';
  let list=T.filter(t=>(t.group===stage||(a>=40&&a<60&&t.group==='成年')||['世界','通用'].includes(t.group))&&t.condition(s)&&!(t.id==='adult-move')).map(t=>({...t,weight:t.group===stage?3:t.group==='世界'?1.8:1}));
  list.push(...dynamic(s));
+ const majors=list.filter(t=>isMajor(s,t)&&!s.recent.includes(t.id)&&t.id!==s.life.lastMajorId);
+ const ordinary=list.filter(t=>!isMajor(s,t));
+ // Major choices arise from a specific life situation, not an elapsed time threshold.
+ const urgent=majors.filter(t=>t.id.startsWith('health-crossroad-')||t.id.startsWith('care-critical-')||t.id.startsWith('shock-')||t.id.startsWith('job-')&&s.income===0);
+ if(urgent.length)list=urgent;
+ else if(majors.length&&s.month-s.life.lastMajor>=18&&chance(s,.48))list=majors;
+ else if(ordinary.length)list=ordinary;
  const novel=list.filter(t=>!s.used[t.id]&&!s.recent.includes(t.id));
  let pool=novel.length?novel:list.filter(t=>!s.recent.includes(t.id));
  if(!pool.length)pool=list;
@@ -394,19 +662,33 @@ function chooseEvent(s){
  else if(chosen.group==='世界')ctx='目前世界處於「'+s.world.label+'」，'+s.city+'亦正適應這些變化。';
  else if(chosen.group==='關係'||chosen.group==='職業'||chosen.group==='遷徙'||chosen.group==='家庭')ctx='';
  else ctx=pick(s,['最近，你留意到生活正在改變。','這段日子，你重新思考自己的方向。','在'+s.city+'，你遇到一個值得考慮的機會。','你回想起以往的經歷，開始思考下一步。','你需要在目前的生活安排中作出決定。']);
- s.pending={id:chosen.id,group:chosen.group,title:chosen.title,body:(ctx?ctx+' ':'')+chosen.body,npcId:chosen.npcId||null,options:chosen.options.map(o=>JSON.parse(JSON.stringify(o))),date:date(s)};
+ s.pending={id:chosen.id,group:chosen.group,title:chosen.title,body:(ctx?ctx+' ':'')+chosen.body,npcId:chosen.npcId||null,options:chosen.options.map(o=>JSON.parse(JSON.stringify(o))),date:date(s),major:isMajor(s,chosen),thought:thought(s,chosen)};
  s.lastGroup=chosen.group;s.used[chosen.id]=(s.used[chosen.id]||0)+1;s.recent.push(chosen.id);if(s.recent.length>9)s.recent.shift();
  if(chance(s,.5))s.pending.options.reverse();
+ if(s.pending.major){s.life.lastMajor=s.month;s.life.lastMajorId=s.pending.id;writeDiary(s,'pending',s.pending);}
+ else resolve(s,autoOption(s,s.pending),'routine');
  return s.pending;
 }
-function resolve(s,index){
+function resolve(s,index,mode='player'){
  if(!s.pending||!s.active||![0,1].includes(index))return false;
- const event=s.pending,o=event.options[index];stat(s,o.effect);s.decisions++;
+ const event=s.pending,o=event.options[index],l=s.life;stat(s,o.effect);
+ if(event.major||event.legacy){l.lastMajorId=event.id;s.decisions++;if(mode==='player')s.playerDecisions++;else s.autoDecisions++;l.lastMajor=s.month;}
+ else s.routineDecisions++;
+ if(event.id.startsWith('job-')&&event.major)l.lastJobChange=s.month;
+ if(event.id.startsWith('move-'))l.lastMove=s.month;
+ if(event.id.startsWith('partner-'))l.lastPartner=s.month;
+ if(event.id.startsWith('marriage-'))l.lastMarriage=s.month;
+ if(event.id.startsWith('retire-')||event.id==='old-retire')l.lastRetire=s.month;
+ if(event.id.startsWith('health-crossroad-'))l.healthAlert=s.month;
+ if(event.id.startsWith('care-critical-'))l.familyAlert=s.month;
+ if(event.id.startsWith('shock-')||event.id.startsWith('family-relocate-'))l.majorShock=null;
  if(o.tag)s.flags[o.tag]=(s.flags[o.tag]||0)+1;
- if(o.job){s.role=o.job;s.income=o.pay;}
- if(o.move!==undefined){let l=locs[o.move];s.city=l[0];s.country=l[1];s.locIdx=o.move;log(s,'本地','你移居'+s.city,'新的居住地將影響未來機會。',true);}
+ if(o.job){s.role=o.job;s.income=o.pay;l.rank=0;l.jobSatisfaction=clamp(55+Math.round(s.stats.skill*.25));l.lastJobChange=s.month;}
+ if(o.move!==undefined){let oldCity=s.city,l=locs[o.move];s.city=l[0];s.country=l[1];s.locIdx=o.move;if(o.familyMove)for(const p of familyMembers(s))if(p.alive&&p.city===oldCity)p.city=s.city;log(s,'本地','你移居'+s.city,'新的居住地將影響未來機會。',true);}
  if((o.retire||o.tag==='退休')&&s.role!=='退休'){s.role='退休';s.income=Math.round(s.income*.27);}
- if(o.newPerson){let p={...o.newPerson,id:++s.npcSerial};s.npcs.push(p);log(s,'身邊','你和'+p.name+'建立新連結',p.relation,true);}
+ if(o.newPerson){let p={...o.newPerson,id:++s.npcSerial};s.npcs.push(p);if(p.relation==='伴侶'){l.married=false;l.widowed=false;l.lastPartner=s.month;}log(s,'身邊','你和'+p.name+'建立新連結',p.relation,true);}
+ if(o.marry&&getPartner(s)){l.married=true;log(s,'身邊','你與'+getPartner(s).name+'結婚','雙方建立共同家庭。',true);}
+ if(o.separate&&getPartner(s)){let p=getPartner(s);p.relation='昔日伴侶';l.married=false;l.lastPartner=s.month;log(s,'身邊','你與'+p.name+'分開生活','人生關係出現重大轉變。',true);}
  if(o.child){let p=npc(s,'子女',0,94);p.months=0;s.npcs.push(p);log(s,'身邊','家庭迎來'+p.name,'新的家庭成員誕生。',true);}
  if(o.future)s.delayed.push({...o.future,at:s.month+o.future.delay});
  // Chance modifier depends on the character's current aptitudes. Core choice remains meaningful.
@@ -422,16 +704,19 @@ function resolve(s,index){
  }else if(roll>Math.min(.94,.76+success*.18)){
    const setback=rnd(s,2,5);s.stats.stress=clamp(s.stats.stress+setback);if(age(s)>=18&&s.wealth>0)s.wealth-=Math.min(s.wealth,rnd(s,30,140));extra=pick(s,['過程中出現一些意料之外的阻礙，你需要額外時間適應。','事情比預期複雜，過程消耗了更多心力。','環境變化令安排有所延誤，但你仍然累積了經驗。']);
  }
- s.lastDecision={date:date(s),title:event.title,choice:o.label,outcome:o.outcome+(extra?' '+extra:'')};
- journal(s,event.title,'選擇：'+o.label+'。 '+o.outcome+(extra?' '+extra:''),'決策');
- log(s,'個人',o.label,o.outcome);
+ const record={date:date(s),title:event.title,choice:o.label,outcome:o.outcome+(extra?' '+extra:''),mode};
+ if(event.major||event.legacy)s.lastDecision=record;else s.lastRoutine=record;
+ journal(s,event.title,(mode==='routine'?'自主行動：':'選擇：')+o.label+'。 '+o.outcome+(extra?' '+extra:''),event.major||event.legacy?'決策':'日常');
+ log(s,'個人',o.label,o.outcome,!!event.major);
+ updateLife(s);
+ if(event.major||event.legacy||s.month>=l.nextDiary||chance(s,.27))writeDiary(s,'choice',event,o,extra);
  s.pending=null;s.nextChoice=s.month+rnd(s,3,12);
  return true;
 }
-function end(s,reason){s.active=false;s.pending=null;s.death={date:date(s),age:age(s),reason};journal(s,'人生終章',reason,'里程碑');log(s,'個人','模擬生命結束',reason,true);}
+function end(s,reason){writeDiary(s,'ending');s.active=false;s.pending=null;s.death={date:date(s),age:age(s),reason};journal(s,'人生終章',reason,'里程碑');log(s,'個人','模擬生命結束',reason,true);}
 function tick(s){
  if(!s.active||s.pending)return false;
- s.month++;const a=age(s);
+ migrate(s);s.month++;const a=age(s);
  if(s.month%12===0){
   if(a===6){s.role='學生';journal(s,'開始接受教育','新的學習階段展開。','里程碑');}
   if([6,10,14,18,23,30,42,55,68,78].includes(a)&&s.npcs.length<15)addFriend(s,a<=18?'朋友':a===23?'同事':'朋友',a);
@@ -444,7 +729,7 @@ function tick(s){
  if(a>=18){
   const expense=Math.round(75+(100-s.world.economy)*1.45+(100-s.world.climate)*.65+(s.npcs.filter(p=>p.alive&&p.relation==='子女'&&p.months<216).length*50));
   const received=Math.round(s.income*(.72+s.world.economy/170));
-  s.wealth=clamp(s.wealth+received-expense,-500000,1e8);
+  s.life.monthlyIncome=received;s.life.monthlyExpense=expense;s.wealth=clamp(s.wealth+received-expense,-500000,1e8);
   if(s.wealth<0&&chance(s,.20))s.stats.stress=clamp(s.stats.stress+1);
   if(s.income>0&&s.role!=='退休'&&chance(s,.08)){s.career=clamp(s.career+1);s.income+=rnd(s,1,5);}
  } else s.wealth=clamp(s.wealth+rnd(s,0,5),-500000,1e8);
@@ -454,6 +739,9 @@ function tick(s){
  if(chance(s,.12))s.stats.health=clamp(s.stats.health+(s.stats.stress>72||s.world.climate<20?-1:1));
  if(s.month%2===0||chance(s,.55))worldNews(s);
  simulateNPC(s);
+ if(s.life.majorShock&&s.month-s.life.majorShock.month>24)s.life.majorShock=null;
+ updateLife(s);
+ if(s.month>=s.life.nextDiary)writeDiary(s,'routine');
  for(let i=s.delayed.length-1;i>=0;i--)if(s.delayed[i].at<=s.month){const d=s.delayed.splice(i,1)[0];stat(s,d.effect);log(s,d.kind,d.title,d.body,true);journal(s,d.title,d.body,'因果');}
  // Mortality is not a fixed lifespan; age, health and stress contribute to simulated risk.
  const hazard=a<1?.0008:a<50?.00012:a<70?.00065+(100-s.stats.health)*.00003:a<90?.004+(a-70)*.00085+(100-s.stats.health)*.00012:.035+(a-90)*.006;
@@ -462,8 +750,8 @@ function tick(s){
  return true;
 }
 function advance(s,max=480){let count=0;while(s.active&&!s.pending&&count<max){tick(s);count++;}return count;}
-function summary(s){const strongest=Object.entries(s.flags).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join('、')||'探索';return {name:s.name,birth:s.birthYear,death:s.death?.date||date(s),age:age(s),location:s.birthCity,role:s.role,decisions:s.decisions,theme:strongest,wealth:s.wealth,happy:Math.round(s.stats.happy),relations:s.npcs.length,world:s.world.label,last:s.journal.slice(0,12),seed:s.seed};}
-return {create,start,tick,advance,resolve,chooseEvent,summary,date,age,fmt,locs,TALENTS,TRAITS,JOBS,templateCount:T.length};
+function summary(s){const strongest=Object.entries(s.flags).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join('、')||'探索';return {name:s.name,birth:s.birthYear,death:s.death?.date||date(s),age:age(s),location:s.birthCity,role:s.role,decisions:s.decisions,theme:strongest,wealth:s.wealth,happy:Math.round(s.stats.happy),relations:s.npcs.length,world:s.world.label,last:s.journal.slice(0,12),diary:(s.diary||[]).slice(0,12),routine:s.routineDecisions||0,player:s.playerDecisions||0,seed:s.seed};}
+return {create,start,tick,advance,resolve,chooseEvent,summary,date,age,fmt,locs,TALENTS,TRAITS,JOBS,templateCount:T.length,migrate,lifeStatus,autoOption,thought,writeDiary,isMajor};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
 </script><script>(() => {
@@ -475,7 +763,7 @@ let saved=read(KEY), archive=read(ARCH,[]);if(!Array.isArray(archive))archive=[]
 let prefs=Object.assign({palette:'green',scan:true,speed:4,auto:false},read(PREF,{}));
 function valid(s){return s&&s.version===1&&Number.isInteger(s.birthYear)&&s.birthYear>=2027&&Number.isInteger(s.month)&&s.month>=0&&s.month<=1464&&typeof s.name==='string'&&s.stats&&['health','intellect','empathy','will','happy','skill','reputation','stress'].every(k=>Number.isFinite(s.stats[k]))&&s.world&&['economy','tech','climate','stability'].every(k=>Number.isFinite(s.world[k]))&&Array.isArray(s.news)&&Array.isArray(s.npcs)&&Array.isArray(s.journal)&&Array.isArray(s.worldEvents)&&Array.isArray(s.delayed)&&s.flags&&s.used&&s.recent&&s.settings&&s.best&&(!s.pending||(Array.isArray(s.pending.options)&&s.pending.options.length===2&&s.pending.options.every(o=>o.effect&&typeof o.label==='string')))}
 if(!valid(saved))saved=null;
-let s=saved||null, draft=E.create(), view=s?(s.active?'life':'end'):'setup',paused=!!saved,filter='全部',journalFilter='全部',draftName='',clock=null,saveWarn=false,toastTimer,modalOpen=false;
+let s=saved?E.migrate(saved):null, draft=null, setupStage='name', revealCounter=0, view=s?(s.active?'life':'end'):'setup',paused=!!saved,filter='全部',journalFilter='全部',draftName='',clock=null,saveWarn=false,toastTimer,modalOpen=false;
 let pageHidden=document.hidden;
 function storage(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{if(!saveWarn){saveWarn=true;toast('瀏覽器本機儲存不可用，請使用匯出存檔。')}return false}}
 function save(){if(s&&view!=='setup')storage(KEY,s);}
@@ -489,70 +777,85 @@ const money=n=>E.fmt(n)+' CR';
 const worldGauges=w=>'<div class="world-gauges">'+gauge('經濟',w.economy)+gauge('科技',w.tech)+gauge('氣候韌性',w.climate)+gauge('社會穩定',w.stability)+'</div>';
 const stats=s=>'<div class="stat-grid">'+[['健康','health'],['智力','intellect'],['情商','empathy'],['意志','will'],['幸福','happy'],['技能','skill'],['聲望','reputation'],['壓力','stress']].map(([k,v])=>gauge(k,s.stats[v])).join('')+'</div>';
 const head=(label)=>'<header><div class="brand"><span class="brand-arrow" aria-hidden="true">›</span><h1>人生二周目 <span class="sub-brand">RE:LIFE</span></h1></div><div class="header-right"><span class="state">'+esc(label)+'</span></div></header>';
-const foot=()=>'<footer><span>RE:LIFE 本機模擬終端　·　未來情境為虛構</span><span>不需網絡／API　｜　'+(saveWarn?'儲存受限':'本機自動存檔')+'</span></footer>';
+const gameViews=['life','diary','journal','people','profile','world','settings'];
+const gameNav=()=>'<nav class="nav game-nav" aria-label="遊戲頁面">'+[['life','主角狀況'],['diary','主人翁日記'],['world','世界新聞'],['people','人物關係'],['journal','人生紀錄'],['profile','能力與資產'],['settings','設定']].map(([key,label])=>btn('nav',label,key===view?'active':'','data-view="'+key+'"'+(key===view?' aria-current="page"':''))).join('')+'</nav>';
+const foot=()=>(gameViews.includes(view)?gameNav():'')+'<footer><span>RE:LIFE V2.0 · 未來故事為虛構</span><span>離線模擬　｜　'+(saveWarn?'儲存受限':'本機自動存檔')+'</span></footer>';
 function setup(){
+ const links='<div class="setup-links">'+(s?btn('resume','返回已存人生','small'):'')+btn('archive','人生檔案庫','small')+btn('import','匯入存檔','small')+'</div>';
+ if(setupStage==='name'||!draft){
+  return head('生命初始化')+'<div class="intro-shell"><section class="intro-card"><div class="intro-sign" aria-hidden="true">⟐</div><div class="intro-kicker">RE:LIFE / 生 命 登 記</div><h2>為自己命名</h2><p>你不知道將會在哪個年代、哪個地方出生。<br>這一次，至少可以選擇自己的名字。</p><form id="name-form"><label class="form-label" for="player-name">你的姓名</label><input id="player-name" maxlength="36" placeholder="輸入新人生的名字" value="'+esc(draftName)+'" autocomplete="off" required><div class="actions">'+btn('random-name','隨機姓名')+'<button type="submit" class="primary">確認姓名 ›</button></div></form><div class="intro-note">確認後才會揭曉你的出生背景。</div></section>'+links+'</div>'+foot();
+ }
  let d=draft;
- let history=d.worldEvents.length?d.worldEvents.map(e=>'<div class="history-event"><div><span class="date">▸ '+esc(e.year)+'年</span><strong class="gold">'+esc(e.name)+'</strong></div><p class="fine">'+esc(e.detail)+'</p></div>').join(''):'<p class="description muted">目前未有紀錄到重大世界事件。這個世界可能平穩發展，也可能在你出生後出現轉折。</p>';
- return head('開局')+'<div class="section-title"><h2>人生初始化</h2><span class="muted">// 重新開始一種可能的人生</span></div><div class="setup-grid"><div class="setup-left">'+
- panel('出生檔案','<div class="data-list">'+[['出生年份',d.birthYear+'年 '+d.birthMonth+'月'],['出生地',d.city+' · '+d.country],['家庭背景',d.family],['族裔背景',d.ethnicity],['性別',d.gender],['先天天賦',d.talents.join('、')],['初始性格',d.traits.join('、')],['時代背景',d.world.label]].map(x=>dataRow(...x)).join('')+'</div>','','setup-file')+
- panel('初始屬性',stats(d),'每項能力可隨人生變化','setup-stats')+'</div><div class="setup-right">'+
- panel('時代背景','<p class="description">'+esc(d.world.description)+'</p><hr>'+worldGauges(d.world),'','setup-world')+
- panel('重大世界事件','<div class="events-init">'+history+'</div>','影響你一生的時代脈絡','setup-events')+
- '<section class="panel setup-name"><div class="panel-head"><h2>為自己命名</h2><small>這一次，由你決定自己是誰</small></div><label class="form-label" for="player-name">姓名</label><input id="player-name" maxlength="36" placeholder="輸入姓名（留空隨機）" value="'+esc(draftName)+'" autocomplete="off"><div class="actions">'+btn('reroll','重新生成')+btn('start','開始人生','primary')+'</div><p class="start-note">世界與人物會自主發展。每隔一段時間，系統會暫停，讓你作出兩個選擇之一。</p></section></div></div>'+
- '<div class="setup-bottom"><span>世界種子：'+d.seed.toString(16).toUpperCase().padStart(8,'0')+'</span><div class="actions" style="margin:0">'+(s?btn('resume','返回已存人生','small'):'')+btn('archive','人生檔案庫','small')+btn('import','匯入存檔','small')+'</div></div>'+foot();
+ let history=d.worldEvents.length?d.worldEvents.map(e=>'<div class="history-event"><div><span class="date">▸ '+esc(e.year)+'年</span><strong class="gold">'+esc(e.name)+'</strong></div><p class="fine">'+esc(e.detail)+'</p></div>').join(''):'<p class="description muted">尚無重大世界事件紀錄。這個時代仍有無數可能。</p>';
+ return head('出生檔案')+'<div class="reveal-header" aria-live="polite"><div class="intro-kicker">› 出生檔案已解密</div><h2>'+esc(draftName)+'</h2><p>'+esc(d.birthYear)+' 年 · '+esc(d.birthCity)+' 出生</p>'+btn('edit-name','修改姓名','small')+'</div><div class="setup-grid reveal-grid"><div class="setup-left">'+
+ panel('基本出生資料','<div class="data-list">'+[['出生年份',d.birthYear+'年 '+d.birthMonth+'月'],['出生地',d.city+' · '+d.country],['家庭背景',d.family],['族裔背景',d.ethnicity],['性別',d.gender],['先天天賦',d.talents.join('、')],['初始性格',d.traits.join('、')],['時代背景',d.world.label]].map(x=>dataRow(...x)).join('')+'</div>','','setup-file')+
+ panel('初始屬性',stats(d),'隨人生發展而變化','setup-stats')+'</div><div class="setup-right">'+
+ panel('時代背景','<h3>'+esc(d.world.label)+'</h3><p class="description">'+esc(d.world.description)+'</p><hr>'+worldGauges(d.world),'','setup-world')+
+ panel('重大世界事件','<div class="events-init">'+history+'</div>','出生前的歷史','setup-events')+
+ '<section class="panel setup-name"><h2>接受這段命運？</h2><p class="description">人生會自主發展，只有重要轉折需要你作選擇。</p><div class="actions reveal-actions">'+btn('reroll','↻ 立即重新投胎','reroll')+btn('start','接受命運，開始人生 ›','primary')+'</div><p class="start-note">重新投胎會保留姓名，但重新抽取出生資料及整個世界。</p></section></div></div>'+
+ '<div class="setup-bottom"><span>世界種子：'+d.seed.toString(16).toUpperCase().padStart(8,'0')+'　｜　投胎次數：'+revealCounter+'</span>'+links+'</div>'+foot();
 }
 function statusHeader(){
- const state=s.pending?'等待抉擇':!s.active?'人生完結':paused?'暫停':prefs.auto?'自主人生':'自動推進';
- const progress=s.pending?100:Math.min(100,Math.max(0,100-(s.nextChoice-s.month)/12*100));
- return head('遊戲中')+'<div class="status-line"><div><span class="status-date">'+E.date(s).replace('.','年 ')+'月 · '+E.age(s)+'歲</span><span class="status-state">'+esc(state)+'</span></div><div class="status-controls"><div class="progress" title="距離下次抉擇的進度"><div class="meter"><span style="width:'+progress+'%"></span></div><small class="fine">◫</small></div><select id="speed" class="small" aria-label="時間速度">'+[1,4,12,30].map(x=>'<option value="'+x+'" '+(prefs.speed===x?'selected':'')+'>'+x+'×</option>').join('')+'</select>'+btn('pause',paused?'繼續':'暫停','small',(!s.active||s.pending)?'disabled':'')+btn('advance','下一抉擇','small',(!s.active||s.pending)?'disabled':'')+'</div></div>'+
- '<div class="top-stats"><span class="identity">'+esc(s.name)+' · '+esc(s.role)+' · '+esc(s.city)+'</span><span>健康<b>'+Math.round(s.stats.health)+'</b></span><span>幸福<b>'+Math.round(s.stats.happy)+'</b></span><span>財富<b>'+money(s.wealth)+'</b></span><span>聲望<b>'+Math.round(s.stats.reputation)+'</b></span></div>'+
- '<nav class="nav" aria-label="遊戲頁面">'+[['life','人生'],['journal','人生紀錄'],['people','人際關係'],['profile','能力與資產'],['world','世界動態'],['settings','設定']].map(([key,label])=>btn('nav',label,key===view?'active':'','data-view="'+key+'"')).join('')+'</nav>';
+ const state=s.pending?'關鍵抉擇 · 時間暫停':!s.active?'人生完結':paused?'時間暫停':prefs.auto?'角色自主決策':'人生自主推進';
+ const age=E.age(s),dt=E.date(s).replace('.','年 ')+'月';
+ return head('人生終端')+'<div class="status-line"><div class="time-readout"><span class="status-date">'+esc(dt)+' · '+age+'歲</span><span class="status-state '+(s.pending?'gold':'')+'"><i class="signal '+(paused||s.pending?'stopped':'')+'"></i>'+esc(state)+'</span></div><div class="status-controls"><select id="speed" class="small" aria-label="時間速度">'+[1,4,12,30].map(x=>'<option value="'+x+'" '+(prefs.speed===x?'selected':'')+'>'+x+'×</option>').join('')+'</select>'+btn('pause',paused?'▶ 繼續':'Ⅱ 暫停','small',(!s.active||s.pending)?'disabled':'')+btn('advance','快進至關鍵事件 ›','small skip-key',(!s.active||s.pending)?'disabled':'')+'</div></div>';
 }
-function eventArea(){
- let content='';
- if(s.pending){
-  let p=s.pending;
-  content='<div class="panel-head"><h2>人生抉擇</h2><small>時間暫停 · '+esc(p.date)+'</small></div><h3 class="event-title">'+esc(p.title)+'</h3><p class="event-body">'+esc(p.body)+'</p><p class="event-prompt">› 請選擇你的行動：</p><div class="choice-row">'+p.options.map((o,i)=>btn('choice','<span class="choice-k">'+(i?'B':'A')+'</span><span>'+esc(o.label)+'</span>','choice','data-choice="'+i+'"')).join('')+'</div><div class="event-foot">選擇的影響可能在往後多年出現。'+(E.age(s)<6?'幼年階段代表照顧者的決定。':'')+'</div>';
- }else{
-  content='<div class="panel-head"><h2>人生進行中</h2><small>'+esc(paused?'暫停':'自動推進')+'</small></div><h3 class="event-title">'+(s.lastDecision?'生活，繼續向前。':'生命的開始')+'</h3><p class="event-body">'+(s.lastDecision?'世界沒有因為你的選擇而停下。新的機會與變化正在發展。':'你在'+esc(s.birthCity)+'出生，未來的一切仍未確定。身邊的人與世界正自主發展。')+'</p>'+
-  (s.lastDecision?'<div class="result"><div class="fine">'+esc(s.lastDecision.date)+' · 已作選擇</div><h3>'+esc(s.lastDecision.choice)+'</h3><p>'+esc(s.lastDecision.outcome)+'</p></div>':'')+
-  '<div class="actions">'+btn('advance','推進至下一個抉擇','primary')+btn('pause',paused?'繼續自動推進':'暫停時間')+'</div><p class="event-foot">距離下一個抉擇最多 '+Math.max(0,s.nextChoice-s.month)+' 個遊戲月</p>';
- }
- return '<section class="panel event-panel">'+content+'</section>';
+function lifeCard(){
+ const info=E.lifeStatus(s);
+ return '<section class="panel identity-panel"><div class="panel-head"><h2>主人翁狀況</h2><small>即時記錄</small></div><div class="identity-block"><h3>'+esc(s.name)+'</h3><p>'+E.age(s)+'歲 · '+esc(s.gender)+' · '+esc(s.role)+'</p><div class="fine">出生：'+esc(s.birthCity)+'　｜　現居：'+esc(s.city)+'</div></div><div class="life-items">'+info.items.map(i=>'<div class="life-item"><div class="life-item-top"><span class="life-icon" aria-hidden="true">'+esc(i.icon)+'</span><span class="life-label">'+esc(i.key)+'</span><strong>'+esc(i.value)+'</strong></div>'+(i.score!==null?'<div class="life-mini-meter meter" role="meter" aria-label="'+esc(i.key)+'狀況" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(i.score)+'"><span style="width:'+Math.max(0,Math.min(100,i.score))+'%"></span></div>':'')+'<p>'+esc(i.detail)+'</p></div>').join('')+'</div><div class="talent-line"><span>天賦</span> '+esc(s.talents.join('、'))+'<br><span>性格</span> '+esc(s.traits.join('、'))+'</div>'+btn('nav','詳細能力與資產 ›','small text-button','data-view="profile"')+'</section>';
 }
-function newsArea(){
+function diaryArea(full=false){
+ const list=(s.diary||[]).slice(0,full?520:5);
+ return '<section class="panel diary-panel '+(full?'full-diary':'')+'"><div class="panel-head"><h2>主人翁日記</h2><small>'+(full?'完整記錄':'近期心聲')+'</small></div><div id="diary-list" class="diary-list">'+(list.length?list.map((d,i)=>'<article class="diary-entry '+(i===0?'latest':'')+'"><div class="diary-meta"><span>'+esc(d.date)+' · '+d.age+'歲</span><span>'+esc(d.kind)+'</span></div><h3>'+esc(d.title)+'</h3><p>'+esc(d.body)+'</p>'+(d.mood?'<div class="diary-mood">心情：'+esc(d.mood)+'</div>':'')+'</article>').join(''):'<p class="news-empty">日記將隨人生逐步累積。</p>')+'</div>'+(!full?btn('nav','閱讀完整日記 ›','small text-button','data-view="diary"'):'')+'</section>';
+}
+function criticalStatus(){
+ const p=s.pending;
+ let h=p?'關鍵事件已發生':paused?'人生已暫停':'等待人生的重要轉折';
+ return '<section class="critical-status"><div><div class="critical-kicker">◇ 關鍵事件</div><h3>'+esc(h)+'</h3><p>'+esc(p?p.title:s.lastDecision?'最近的抉擇：'+s.lastDecision.choice+' · '+s.lastDecision.date:'日常生活交由主人翁自主發展，只有真正重要的事件才會需要你決定。')+'</p></div><div class="critical-count"><span>'+s.playerDecisions+' 次玩家抉擇</span><span>'+s.routineDecisions+' 次日常自主決定</span></div></section>';
+}
+function criticalModal(){
+ const p=s.pending;
+ return '<div class="critical-overlay"><section class="critical-modal" role="dialog" aria-modal="true" aria-labelledby="critical-title"><div class="critical-top"><span>◇ 重要人生事件</span><span>時間暫停 ┃ '+esc(p.date)+' · '+E.age(s)+'歲</span></div><h2 id="critical-title">'+esc(p.title)+'</h2><p class="critical-body">'+esc(p.body)+'</p><div class="critical-thought"><div class="fine">'+(E.age(s)<6?'照顧者的心聲':'主人翁此刻的心聲')+'</div><p>「'+esc(p.thought||E.thought(s,p))+'」</p></div><div class="critical-prompt">請作出一個選擇</div><div class="choice-row">'+p.options.map((o,i)=>btn('choice','<span class="choice-k">'+(i?'B':'A')+'</span><span>'+esc(o.label)+'</span>','choice','data-choice="'+i+'"')).join('')+'</div><p class="event-foot">抉擇的影響或在多年後顯現。選擇後，人生將繼續。'+(E.age(s)<6?' 此選擇由照顧者作出。':'')+'</p></section></div>';
+}
+function newsArea(full=false){
  const filters=['全部','全球','本地','身邊','重大','個人'];
- const list=s.news.filter(n=>filter==='全部'||n.kind===filter).slice(0,80);
- return '<section class="panel news-panel"><div class="panel-head"><h2>新聞動態</h2><small>世界與身邊人士</small></div><div class="news-tabs" aria-label="新聞分類">'+filters.map(f=>btn('filter',esc(f),f===filter?'active':'','data-filter="'+esc(f)+'"')).join('')+'</div><div class="news-list" id="news-list">'+(list.length?list.map(n=>'<article class="news-item '+(n.important?'important':'')+'"><div><div class="news-time">'+esc(n.date)+'</div><div class="news-kind">'+esc(n.kind)+'</div></div><div><div class="news-title">▸ '+esc(n.title)+'</div>'+(n.body?'<div class="news-detail">'+esc(n.body)+'</div>':'')+'</div></article>').join(''):'<div class="news-empty">此分類暫時未有新聞。</div>')+'</div></section>';
+ const list=s.news.filter(n=>filter==='全部'||n.kind===filter).slice(0,full?100:10);
+ return '<section class="panel news-panel '+(full?'full-news':'')+'"><div class="panel-head"><h2>世界新聞</h2><small>世界 · 身邊人士</small></div><div class="news-tabs" aria-label="新聞分類">'+filters.map(f=>btn('filter',esc(f),f===filter?'active':'','data-filter="'+esc(f)+'"')).join('')+'</div><div class="news-list" id="news-list">'+(list.length?list.map(n=>'<article class="news-item '+(n.important?'important':'')+'"><div class="news-meta"><span class="news-time">'+esc(n.date)+'</span><span class="news-kind">'+esc(n.kind)+'</span></div><div class="news-title">▸ '+esc(n.title)+'</div>'+(n.body?'<div class="news-detail">'+esc(n.body)+'</div>':'')+'</article>').join(''):'<div class="news-empty">此分類暫時未有新聞。</div>')+'</div>'+(!full?btn('nav','查看完整新聞 ›','small text-button','data-view="world"'):'')+'</section>';
 }
 function personRows(full=false){
  const people=full?s.npcs.slice().sort((a,b)=>Number(b.alive)-Number(a.alive)||b.close-a.close):s.npcs.filter(p=>p.alive).sort((a,b)=>b.close-a.close).slice(0,4);
  return '<div class="people-list">'+(people.length?people.map(p=>'<div class="person-row"><div><div class="name">'+esc(p.name)+' <span class="fine">｜'+esc(p.relation)+'</span></div><div class="details">'+Math.floor(p.months/12)+'歲 · '+esc(p.job)+' · '+esc(p.city)+(full?' · '+esc(p.trait):'')+'</div></div><div class="person-status">'+(p.alive?'<span class="muted">關係</span> '+p.close:'<span class="muted">已離世</span>')+(full&&p.alive?'<br><span class="muted">健康</span> '+p.health:'')+'</div></div>').join(''):'<p class="fine">目前沒有可顯示的人物。</p>')+'</div>';
 }
-function life(){
- return statusHeader()+'<div class="game-grid"><div class="game-left">'+eventArea()+panel('此刻的你',stats(s)+'<hr><div class="fine">天賦：'+esc(s.talents.join('、'))+'　｜　性格：'+esc(s.traits.join('、'))+'</div>','','profile-panel')+'</div><div class="game-right">'+newsArea()+panel('牽掛的人',personRows()+'<div class="actions">'+btn('nav','查看全部人物','small','data-view="people"')+'</div>','','relations-panel')+'</div></div>'+foot();
-}
+function life(){return statusHeader()+'<div class="life-board">'+lifeCard()+diaryArea()+newsArea()+criticalStatus()+'</div>'+foot();}
+function diaryPage(){return statusHeader()+'<div class="page-area diary-page">'+diaryArea(true)+'</div>'+foot();}
 function journalPage(){
  let list=s.journal.filter(n=>journalFilter==='全部'||n.type===journalFilter);
- return statusHeader()+'<div class="page-area">'+panel('人生紀錄','<div class="news-tabs">'+['全部','決策','里程碑','世界','關係','因果'].map(f=>btn('journal-filter',esc(f),f===journalFilter?'active':'','data-filter="'+esc(f)+'"')).join('')+'</div>'+list.map(j=>'<article class="log-entry"><div class="log-meta"><span>'+esc(j.date)+'</span><span>'+j.age+'歲</span><span>'+esc(j.type)+'</span></div><h3>'+esc(j.title)+'</h3><p>'+esc(j.body)+'</p></article>').join(''))+'</div>'+foot();
+ return statusHeader()+'<div class="page-area">'+panel('人生紀錄','<div class="news-tabs">'+['全部','決策','日常','里程碑','世界','關係','因果'].map(f=>btn('journal-filter',esc(f),f===journalFilter?'active':'','data-filter="'+esc(f)+'"')).join('')+'</div>'+list.map(j=>'<article class="log-entry"><div class="log-meta"><span>'+esc(j.date)+'</span><span>'+j.age+'歲</span><span>'+esc(j.type)+'</span></div><h3>'+esc(j.title)+'</h3><p>'+esc(j.body)+'</p></article>').join(''))+'</div>'+foot();
 }
 function peoplePage(){return statusHeader()+'<div class="page-area">'+panel('人物關係',personRows(true),'他們擁有自己的人生 · '+s.npcs.length+'人')+'</div>'+foot()}
 function profilePage(){return statusHeader()+'<div class="page-area two-cols">'+panel('能力與天賦',stats(s)+'<hr>'+dataRow('先天天賦',s.talents.join('、'))+dataRow('性格',s.traits.join('、'))+gauge('教育經驗',s.education)+gauge('事業經驗',s.career))+panel('財富與生活',dataRow('現有資產',money(s.wealth))+dataRow('歷來最高',money(s.best.wealth))+dataRow('基準月收入',money(s.income))+dataRow('目前職業',s.role)+dataRow('出生地',s.birthCity)+dataRow('現居地',s.city+' · '+s.country)+dataRow('家庭背景',s.family)+'<p class="fine">CR 為模擬世界的通用記帳單位。收入與開支受經濟、氣候及照顧責任影響。</p>')+'</div>'+foot()}
-function worldPage(){return statusHeader()+'<div class="page-area two-cols">'+panel('世界狀態','<h3>'+esc(s.world.label)+'</h3><p class="description">'+esc(s.world.description)+'</p><hr>'+worldGauges(s.world)+'<p class="fine" style="margin-top:12px">世界指標每個模擬月自主變化，影響職業機會、物價、居住及生活。所有事件為虛構未來情境。</p>')+panel('重大世界事件',s.worldEvents.length?s.worldEvents.slice().reverse().map(e=>'<div class="history-event"><strong class="gold">'+esc(e.year)+'年 · '+esc(e.name)+'</strong><p class="fine">'+esc(e.detail)+'</p></div>').join(''):'<p>目前未有重大世界事件。</p>')+'</div>'+foot()}
+function worldPage(){return statusHeader()+'<div class="page-area world-page">'+newsArea(true)+'<div class="world-side">'+panel('世界狀態','<h3>'+esc(s.world.label)+'</h3><p class="description">'+esc(s.world.description)+'</p><hr>'+worldGauges(s.world)+'<p class="fine" style="margin-top:12px">世界指標每個模擬月自主變化，影響職業機會、物價、居住及生活。所有事件為虛構未來情境。</p>')+panel('重大世界事件',s.worldEvents.length?s.worldEvents.slice().reverse().map(e=>'<div class="history-event"><strong class="gold">'+esc(e.year)+'年 · '+esc(e.name)+'</strong><p class="fine">'+esc(e.detail)+'</p></div>').join(''):'<p>目前未有重大世界事件。</p>')+'</div></div>'+foot()}
 function settingsPage(){return statusHeader()+'<div class="page-area two-cols">'+panel('模擬設定',
  '<div class="settings-row"><div><strong>時間速度</strong><div class="fine">1× 約5秒推進一個月</div></div><select id="settings-speed" aria-label="時間速度">'+[1,4,12,30].map(x=>'<option value="'+x+'" '+(prefs.speed===x?'selected':'')+'>'+x+'×</option>').join('')+'</select></div>'+
- '<div class="settings-row"><div><strong>自主人生</strong><div class="fine">啟用後由模擬引擎按角色性格及需要決策</div></div>'+btn('auto',prefs.auto?'已啟用':'未啟用',prefs.auto?'primary':'')+'</div>'+
+ '<div class="settings-row"><div><strong>自主人生</strong><div class="fine">日常一律自主；啟用後連關鍵事件也由角色自行決定</div></div>'+btn('auto',prefs.auto?'已啟用':'未啟用',prefs.auto?'primary':'')+'</div>'+
  '<div class="settings-row"><div><strong>顯示顏色</strong><div class="fine">復古綠／琥珀橙</div></div><select id="palette" aria-label="顯示顏色"><option value="green" '+(prefs.palette==='green'?'selected':'')+'>復古綠</option><option value="amber" '+(prefs.palette==='amber'?'selected':'')+'>琥珀橙</option></select></div>'+
  '<div class="settings-row"><div><strong>掃描線</strong><div class="fine">關閉可獲得更清晰的閱讀畫面</div></div>'+btn('scan',prefs.scan?'已啟用':'未啟用','small')+'</div>')+
  panel('存檔管理','<p class="description">遊戲進度會自動保存在目前瀏覽器。關閉頁面不會在背景繼續模擬。</p><div class="actions">'+btn('save','手動儲存')+btn('export','匯出存檔')+btn('import','匯入存檔')+'</div><div class="actions">'+btn('archive','人生檔案庫')+btn('new','開啟新人生','danger')+'</div>')+'</div>'+foot()}
 function archivePage(){const list=archive.length?archive.map((a,i)=>'<div class="arch-row"><div><h3>'+esc(a.name)+' · '+a.age+'歲</h3><div class="fine">'+esc(a.birth)+' — '+esc(a.death)+'　｜　'+esc(a.location)+'　｜　'+esc(a.theme)+'</div></div>'+btn('arch-detail','回顧','small','data-index="'+i+'"')+'</div>').join(''):'<p class="description muted">尚未完成任何人生。每次生命結束後，回憶錄將保存於此。</p>';return head('人生檔案庫')+'<div class="page-area">'+panel('已完成的人生',list,'最近 '+archive.length+' 世')+'<div class="actions">'+btn('back','返回')+btn('setup','新人生','primary')+'</div></div>'+foot()}
-function endPage(){const a=E.summary(s);return head('人生終章')+'<div class="page-area">'+panel('人生回憶錄','<div class="life-end"><h2>'+esc(a.name)+'的一生</h2><p>'+esc(s.death.reason)+'</p><div class="fine">'+esc(a.birth)+'年出生於'+esc(a.location)+' · '+esc(a.death)+'離世</div></div><hr><div class="summary-grid">'+[['享年',a.age+'歲'],['重要抉擇',a.decisions],['人生關鍵詞',a.theme],['最後職業',a.role],['人際連結',a.relations+'人'],['最後財富',money(a.wealth)]].map(x=>'<div class="summary-stat"><span class="fine">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>')+panel('生命中的片段',a.last.map(x=>'<article class="log-entry"><div class="fine">'+esc(x.date)+' · '+esc(x.type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p></article>').join(''))+'<div class="actions">'+btn('setup','開啟下一世','primary')+btn('archive','人生檔案庫')+btn('export','匯出存檔')+'</div></div>'+foot()}
+function endPage(){const a=E.summary(s);return head('人生終章')+'<div class="page-area">'+panel('人生回憶錄','<div class="life-end"><h2>'+esc(a.name)+'的一生</h2><p>'+esc(s.death.reason)+'</p><div class="fine">'+esc(a.birth)+'年出生於'+esc(a.location)+' · '+esc(a.death)+'離世</div></div><hr><div class="summary-grid">'+[['享年',a.age+'歲'],['關鍵抉擇',a.decisions],['自主日常',a.routine||0],['玩家決定',a.player||0],['人生關鍵詞',a.theme],['最後職業',a.role],['人際連結',a.relations+'人'],['最後財富',money(a.wealth)]].map(x=>'<div class="summary-stat"><span class="fine">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>')+panel('生命中的片段',a.last.map(x=>'<article class="log-entry"><div class="fine">'+esc(x.date)+' · '+esc(x.type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p></article>').join(''))+'<div class="actions">'+btn('setup','開啟下一世','primary')+btn('archive','人生檔案庫')+btn('export','匯出存檔')+'</div></div>'+foot()}
+let lastCritical='';
 function render(){
- const list=$('news-list'),scroll=list?.scrollTop||0;let focus=document.activeElement?.dataset?.action;
- const fn={setup,life,journal:journalPage,people:peoplePage,profile:profilePage,world:worldPage,settings:settingsPage,archive:archivePage,end:endPage}[view]||setup;
- root.innerHTML=fn();
- if($('news-list')&&scroll>15)$('news-list').scrollTop=scroll;
- if(focus&&document.activeElement===document.body&&['filter','journal-filter'].includes(focus))root.querySelector('[data-action="'+focus+'"].active')?.focus({preventScroll:true});
+ const newsScroll=$('news-list')?.scrollTop||0,diaryScroll=$('diary-list')?.scrollTop||0;
+ const focus=document.activeElement?.dataset?.action;
+ const fn={setup,life,diary:diaryPage,journal:journalPage,people:peoplePage,profile:profilePage,world:worldPage,settings:settingsPage,archive:archivePage,end:endPage}[view]||setup;
+ const showCritical=!!(s?.pending&&s.active&&gameViews.includes(view)&&(!prefs.auto||paused));
+ const id=showCritical?s.pending.id+'-'+s.month:'';
+ root.innerHTML='<div class="game-content" '+(showCritical?'inert':'')+'>'+fn()+'</div>'+(showCritical?criticalModal():'');
+ if($('news-list')&&newsScroll>15)$('news-list').scrollTop=newsScroll;
+ if($('diary-list')&&diaryScroll>15)$('diary-list').scrollTop=diaryScroll;
+ if(showCritical&&id!==lastCritical)root.querySelector('.critical-modal .choice')?.focus({preventScroll:true});
+ else if(focus&&document.activeElement===document.body&&['filter','journal-filter'].includes(focus))root.querySelector('[data-action="'+focus+'"].active')?.focus({preventScroll:true});
+ lastCritical=id;
 }
 function captureEnd(){
  if(!s||s.active)return;
@@ -560,10 +863,7 @@ function captureEnd(){
  view='end';paused=true;save();
 }
 function step(){if(!s||!s.active||s.pending)return;E.tick(s);if(!s.active)captureEnd();else if(s.pending&&view!=='life'&&!prefs.auto)view='life';save();render();}
-function autoSelect(){if(!s?.pending)return;let options=s.pending.options;const score=o=>{
- let n=0;for(let [k,v] of Object.entries(o.effect||{})){let weight=k==='health'?(100-s.stats.health)/22:k==='stress'?-1.4:k==='wealth'?(s.wealth<500?.012:.002):k==='happy'?1.1:k==='relation'?1.2:.8;n+=v*weight}
- if(o.tag&&s.flags[o.tag])n+=Math.min(5,s.flags[o.tag]*.35);if(s.traits.includes('重視家庭')&&o.tag==='家庭')n+=5;if(s.traits.includes('冒險')&&['探索','遷居','創作'].includes(o.tag))n+=5;return n};
- E.resolve(s,score(options[0])>=score(options[1])?0:1);save();render();}
+function autoSelect(){if(!s?.pending)return;E.resolve(s,E.autoOption(s,s.pending),'auto');save();render();}
 function arm(){clearInterval(clock);clock=setInterval(()=>{if(!s||pageHidden||modalOpen||paused||['setup','archive','end','settings'].includes(view))return;if(s.pending){if(prefs.auto)autoSelect();return;}step();},Math.max(160,5000/prefs.speed))}
 function navigate(v){view=v;render();window.scrollTo({top:0,behavior:'instant'});}
 let archiveReturn='setup';
@@ -572,20 +872,22 @@ function modal(title,body,buttons){
 }
 function closeModal(){modalOpen=false;$('overlay').innerHTML=''}
 function exportSave(){const payload={format:'RELIFE-1',state:s,archive,prefs};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='RE-LIFE_'+(s?E.date(s).replace('.','-'):'archive')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('存檔已準備匯出。')}
-function doSetup(){if(s&&s.active){modal('開始另一段人生？','<p>新人生開始後將替換目前進度。你可先匯出現有存檔，或返回繼續。</p>',btn('close-modal','取消')+btn('export','匯出存檔')+btn('confirm-setup','開局初始化','primary'));return;}draft=E.create();draftName='';paused=true;navigate('setup')}
-function newSetup(){closeModal();draft=E.create();draftName='';paused=true;navigate('setup')}
+function doSetup(){if(s&&s.active){modal('開始另一段人生？','<p>新人生開始後將替換目前進度。你可先匯出現有存檔，或返回繼續。</p>',btn('close-modal','取消')+btn('export','匯出存檔')+btn('confirm-setup','開局初始化','primary'));return;}draft=null;setupStage='name';revealCounter=0;draftName='';paused=true;navigate('setup')}
+function newSetup(){closeModal();draft=null;setupStage='name';revealCounter=0;draftName='';paused=true;navigate('setup')}
 function action(a,b){
  switch(a){
- case 'reroll':draftName=$('player-name')?.value||draftName;draft=E.create();render();break;
- case 'start':draftName=$('player-name')?.value||draftName;if(s&&s.active){modal('替換目前存檔？','<p>確認後將開始新人生，現有進度會被替換。</p>',btn('close-modal','取消')+btn('start-confirm','確認開始','primary'));}else startLife();break;
+ case 'random-name':{const names=['晨曦','林悠','江澄','安然','艾倫','雨禾','星野','明川','子墨','樂遙','阿悠','小滿','洛恩','晴一','清嵐','白舟'];draftName=names[Math.floor(Math.random()*names.length)];render();break}
+ case 'edit-name':setupStage='name';draft=null;render();break;
+ case 'reroll':if(setupStage==='reveal'){const old=draft.seed;do{draft=E.create()}while(draft.seed===old);revealCounter++;render();}break;
+ case 'start':if(setupStage!=='reveal'||!draft)return;if(s&&s.active){modal('替換目前存檔？','<p>確認後將開始新人生，現有進度會被替換。</p>',btn('close-modal','取消')+btn('start-confirm','確認開始','primary'));}else startLife();break;
  case 'start-confirm':closeModal();startLife();break;
  case 'resume':if(s){paused=true;navigate(s.active?'life':'end')}break;
  case 'nav':navigate(b.dataset.view);break;
  case 'filter':filter=b.dataset.filter;render();break;
  case 'journal-filter':journalFilter=b.dataset.filter;render();break;
  case 'pause':if(s?.active&&!s.pending){paused=!paused;render();save()}break;
- case 'advance':if(s?.active&&!s.pending){E.advance(s);if(!s.active)captureEnd();save();render();}break;
- case 'choice':if(E.resolve(s,Number(b.dataset.choice))){paused=false;save();render();}break;
+ case 'advance':if(s?.active&&!s.pending){E.advance(s);if(!s.active)captureEnd();else if(s.pending)view='life';save();render();}break;
+ case 'choice':if(s?.pending&&E.resolve(s,Number(b.dataset.choice))){paused=false;save();render();}break;
  case 'save':save();toast(saveWarn?'本機儲存不可用，請匯出存檔。':'已保存目前人生。');break;
  case 'auto':prefs.auto=!prefs.auto;pref();render();toast(prefs.auto?'自主人生已啟用。':'已改為手動雙選擇。');break;
  case 'scan':prefs.scan=!prefs.scan;pref();render();break;
@@ -599,8 +901,9 @@ function action(a,b){
  case 'close-modal':closeModal();break;
  }
 }
-function startLife(){s=E.start(draft,draftName);filter='全部';journalFilter='全部';paused=false;view='life';save();navigate('life');arm();}
+function startLife(){if(!draft||setupStage!=='reveal')return;s=E.start(draft,draftName);draft=null;filter='全部';journalFilter='全部';paused=false;view='life';save();navigate('life');arm();}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(b&&!b.disabled)action(b.dataset.action,b)});
+document.addEventListener('submit',e=>{if(e.target.id!=='name-form')return;e.preventDefault();draftName=($('player-name')?.value||draftName).trim().slice(0,36);if(!draftName){toast('請先輸入姓名。');return;}draft=E.create();setupStage='reveal';revealCounter=1;render();window.scrollTo({top:0,behavior:'instant'});});
 document.addEventListener('input',e=>{if(e.target.id==='player-name')draftName=e.target.value});
 document.addEventListener('change',e=>{
  if(['speed','settings-speed'].includes(e.target.id)){prefs.speed=Number(e.target.value);pref();arm();render()}
@@ -609,14 +912,14 @@ document.addEventListener('change',e=>{
 $('import-file').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
  try{if(file.size>3e6)throw Error('檔案過大');let p=JSON.parse(await file.text());if(p.format!=='RELIFE-1'||!valid(p.state))throw Error('格式錯誤');
- let load=()=>{s=p.state;archive=Array.isArray(p.archive)?p.archive.filter(a=>a&&typeof a.name==='string'&&Array.isArray(a.last)).slice(0,30):[];storage(ARCH,archive);view=s.active?'life':'end';paused=true;save();navigate(view);arm();toast('已匯入人生存檔。')};
+ let load=()=>{s=E.migrate(p.state);archive=Array.isArray(p.archive)?p.archive.filter(a=>a&&typeof a.name==='string'&&Array.isArray(a.last)).slice(0,30):[];storage(ARCH,archive);view=s.active?'life':'end';paused=true;save();navigate(view);arm();toast('已匯入人生存檔。')};
  if(s&&s.active){modal('匯入另一段人生？','<p>匯入會取代現有進度。</p>',btn('close-modal','取消')+'<button id="confirm-import" class="primary">確認匯入</button>');$('confirm-import').onclick=()=>{closeModal();load()}}
  else load();
  }catch{toast('無法開啟存檔：請選擇有效的 RE:LIFE JSON 檔。')}
 });
 document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;if(pageHidden)save()});
 window.addEventListener('pagehide',save);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalOpen)closeModal();if(e.target.matches('input,select,textarea,button')||modalOpen||view!=='life')return;if(s?.pending&&['a','b','1','2'].includes(e.key.toLowerCase())){e.preventDefault();E.resolve(s,['a','1'].includes(e.key.toLowerCase())?0:1);paused=false;save();render();}if(e.code==='Space'&&!s?.pending){e.preventDefault();paused=!paused;render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalOpen)closeModal();if(e.target.matches('input,select,textarea')||modalOpen||!gameViews.includes(view))return;if(s?.pending&&['a','b','1','2'].includes(e.key.toLowerCase())){e.preventDefault();E.resolve(s,['a','1'].includes(e.key.toLowerCase())?0:1);paused=false;save();render();}else if(e.code==='Space'&&!s?.pending&&!e.target.matches('button')){e.preventDefault();paused=!paused;render();}});
 pref();render();arm();
 })();
 </script></body></html>
