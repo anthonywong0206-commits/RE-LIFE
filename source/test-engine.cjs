@@ -12,12 +12,12 @@ while(s.active){
  const old=s.month;const elapsed=E.advance(s);
  assert(elapsed>0&&s.month>old);
  if(s.pending){
-  assert.equal(s.pending.options.length,2);assert(s.pending.major);assert(s.pending.thought);if(s.pending.id.startsWith('v3-')){if(s.pending.id==='v3-adult-intimacy')assert(E.age(s)>=18);if(E.age(s)<=3)assert.equal(s.pending.decisionBy,'家人／照顧者');}if(E.age(s)<=3)earlyChoices++;
+  if(s.pending.admission)assert(s.pending.options.length>=2);else assert.equal(s.pending.options.length,2);assert(s.pending.major);assert(s.pending.thought);if(s.pending.id.startsWith('v3-')){if(s.pending.id==='v3-adult-intimacy')assert(E.age(s)>=18);if(E.age(s)<=3)assert.equal(s.pending.decisionBy,'家人／照顧者');}if(E.age(s)<=3)earlyChoices++;
   assert.notEqual(s.pending.options[0].label,s.pending.options[1].label);
   assert.equal(E.tick(s),false);
   if(last===s.pending.id)immediateRepeats++;
   last=s.pending.id;seq.push(last);uniqueEvents.add(last);
-  const saved=JSON.parse(JSON.stringify(s)),saved2=JSON.parse(JSON.stringify(s));const idx=(i+s.decisions)%2;
+  const saved=JSON.parse(JSON.stringify(s)),saved2=JSON.parse(JSON.stringify(s));const idx=(i+s.decisions)%s.pending.options.length;
   assert(E.resolve(saved,idx));assert(E.resolve(saved2,idx));assert.deepEqual(saved,saved2);s=saved;
   assert(!s.pending);
   assert(s.nextChoice>=s.month+3&&s.nextChoice<=s.month+12);

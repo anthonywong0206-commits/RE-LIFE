@@ -5,7 +5,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const read=(k,f=null)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 let saved=read(KEY), archive=read(ARCH,[]);if(!Array.isArray(archive))archive=[];
 let prefs=Object.assign({palette:'green',scan:true,speed:4,auto:false},read(PREF,{}));
-function valid(s){return s&&s.version===1&&Number.isInteger(s.birthYear)&&s.birthYear>=2027&&Number.isInteger(s.month)&&s.month>=0&&s.month<=1464&&typeof s.name==='string'&&s.stats&&['health','intellect','empathy','will','happy','skill','reputation','stress'].every(k=>Number.isFinite(s.stats[k]))&&s.world&&['economy','tech','climate','stability'].every(k=>Number.isFinite(s.world[k]))&&Array.isArray(s.news)&&Array.isArray(s.npcs)&&Array.isArray(s.journal)&&Array.isArray(s.worldEvents)&&Array.isArray(s.delayed)&&s.flags&&s.used&&s.recent&&s.settings&&s.best&&(!s.pending||(Array.isArray(s.pending.options)&&s.pending.options.length===2&&s.pending.options.every(o=>o.effect&&typeof o.label==='string')))}
+function valid(s){return s&&s.version===1&&Number.isInteger(s.birthYear)&&s.birthYear>=2027&&Number.isInteger(s.month)&&s.month>=0&&s.month<=1464&&typeof s.name==='string'&&s.stats&&['health','intellect','empathy','will','happy','skill','reputation','stress'].every(k=>Number.isFinite(s.stats[k]))&&s.world&&['economy','tech','climate','stability'].every(k=>Number.isFinite(s.world[k]))&&Array.isArray(s.news)&&Array.isArray(s.npcs)&&Array.isArray(s.journal)&&Array.isArray(s.worldEvents)&&Array.isArray(s.delayed)&&s.flags&&s.used&&s.recent&&s.settings&&s.best&&(!s.pending||(Array.isArray(s.pending.options)&&s.pending.options.length>=2&&s.pending.options.length<=24&&s.pending.options.every(o=>o.effect&&typeof o.label==='string')))}
 if(!valid(saved))saved=null;
 let s=saved?E.migrate(saved):null, draft=null, setupStage='name', revealCounter=0, view=s?(s.active?'life':'end'):'setup',paused=!!saved,filter='全部',journalFilter='全部',draftName='',clock=null,saveWarn=false,toastTimer,modalOpen=false;
 let pageHidden=document.hidden;
@@ -21,9 +21,9 @@ const money=n=>E.fmt(n)+' CR';
 const worldGauges=w=>'<div class="world-gauges">'+gauge('經濟',w.economy)+gauge('科技',w.tech)+gauge('氣候韌性',w.climate)+gauge('社會穩定',w.stability)+'</div>';
 const stats=s=>'<div class="stat-grid">'+[['健康','health'],['智力','intellect'],['情商','empathy'],['意志','will'],['幸福','happy'],['技能','skill'],['聲望','reputation'],['壓力','stress']].map(([k,v])=>gauge(k,s.stats[v])).join('')+'</div>';
 const head=(label)=>'<header><div class="brand"><span class="brand-arrow" aria-hidden="true">›</span><h1>人生二周目 <span class="sub-brand">RE:LIFE</span></h1></div><div class="header-right"><span class="state">'+esc(label)+'</span></div></header>';
-const gameViews=['life','diary','journal','people','profile','world','settings'];
-const gameNav=()=>'<nav class="nav game-nav" aria-label="遊戲頁面">'+[['life','主角狀況'],['diary','主人翁日記'],['world','世界新聞'],['people','人物關係'],['journal','人生紀錄'],['profile','能力與資產'],['settings','設定']].map(([key,label])=>btn('nav',label,key===view?'active':'','data-view="'+key+'"'+(key===view?' aria-current="page"':''))).join('')+'</nav>';
-const foot=()=>(gameViews.includes(view)?gameNav():'')+'<footer><span>RE:LIFE V3.0 · 未來故事為虛構</span><span>離線模擬　｜　'+(saveWarn?'儲存受限':'本機自動存檔')+'</span></footer>';
+const gameViews=['life','strategy','diary','journal','people','profile','world','settings'];
+const gameNav=()=>'<nav class="nav game-nav" aria-label="遊戲頁面">'+[['life','主角狀況'],['strategy','人生策略'],['diary','主人翁日記'],['world','世界新聞'],['people','人物關係'],['journal','人生紀錄'],['profile','能力與資產'],['settings','設定']].map(([key,label])=>btn('nav',label,key===view?'active':'','data-view="'+key+'"'+(key===view?' aria-current="page"':''))).join('')+'</nav>';
+const foot=()=>(gameViews.includes(view)?gameNav():'')+'<footer><span>RE:LIFE V4.0 · 未來故事為虛構</span><span>離線模擬　｜　'+(saveWarn?'儲存受限':'本機自動存檔')+'</span></footer>';
 function setup(){
  const links='<div class="setup-links">'+(s?btn('resume','返回已存人生','small'):'')+btn('archive','人生檔案庫','small')+btn('import','匯入存檔','small')+'</div>';
  if(setupStage==='name'||!draft){
@@ -46,7 +46,7 @@ function statusHeader(){
 }
 function lifeCard(){
  const info=E.lifeStatus(s),sp=E.storyProfile(s);
- return '<section class="panel identity-panel"><div class="panel-head"><h2>主人翁狀況</h2><small>即時記錄</small></div><div class="identity-block"><h3>'+esc(s.name)+'</h3><p>'+E.age(s)+'歲 · '+esc(sp.stage)+' · '+esc(sp.identity||s.gender)+' · '+esc(s.role)+'</p><div class="fine">出生：'+esc(s.birthCity)+'　｜　現居：'+esc(s.city)+'</div></div><div class="life-items">'+info.items.map(i=>'<div class="life-item"><div class="life-item-top"><span class="life-icon" aria-hidden="true">'+esc(i.icon)+'</span><span class="life-label">'+esc(i.key)+'</span><strong>'+esc(i.value)+'</strong></div>'+(i.score!==null?'<div class="life-mini-meter meter" role="meter" aria-label="'+esc(i.key)+'狀況" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(i.score)+'"><span style="width:'+Math.max(0,Math.min(100,i.score))+'%"></span></div>':'')+'<p>'+esc(i.detail)+'</p></div>').join('')+'</div><div class="talent-line"><span>天賦</span> '+esc(s.talents.join('、'))+'<br><span>性格</span> '+esc(sp.traits.join('、'))+'<br><span>興趣</span> '+esc(sp.interests.join('、')||'尚在探索')+'</div>'+btn('nav','詳細能力、成長與家庭 ›','small text-button','data-view="profile"')+'</section>';
+ return '<section class="panel identity-panel"><div class="panel-head"><h2>主人翁狀況</h2><small>即時記錄</small></div><div class="identity-block"><h3>'+esc(s.name)+'</h3><p>'+E.age(s)+'歲 · '+esc(sp.stage)+' · '+esc(sp.identity||s.gender)+' · '+esc(s.role)+'</p><div class="fine">出生：'+esc(s.birthCity)+'　｜　現居：'+esc(s.city)+'</div>'+(btn('nav',E.age(s)>=13?'人生策略 · '+E.strategyProfile(s).points+' / 3 AP ›':'人生策略／行業需求 ›','primary strategy-entry','data-view="strategy"'))+'</div><div class="life-items">'+info.items.map(i=>'<div class="life-item"><div class="life-item-top"><span class="life-icon" aria-hidden="true">'+esc(i.icon)+'</span><span class="life-label">'+esc(i.key)+'</span><strong>'+esc(i.value)+'</strong></div>'+(i.score!==null?'<div class="life-mini-meter meter" role="meter" aria-label="'+esc(i.key)+'狀況" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(i.score)+'"><span style="width:'+Math.max(0,Math.min(100,i.score))+'%"></span></div>':'')+'<p>'+esc(i.detail)+'</p></div>').join('')+'</div><div class="talent-line"><span>天賦</span> '+esc(s.talents.join('、'))+'<br><span>性格</span> '+esc(sp.traits.join('、'))+'<br><span>興趣</span> '+esc(sp.interests.join('、')||'尚在探索')+'</div>'+btn('nav','詳細能力、成長與家庭 ›','small text-button','data-view="profile"')+'</section>';
 }
 function diaryArea(full=false){
  const list=(s.diary||[]).slice(0,full?520:5);
@@ -57,9 +57,33 @@ function criticalStatus(){
  let h=p?'關鍵事件已發生':paused?'人生已暫停':'等待人生的重要轉折';
  return '<section class="critical-status"><div><div class="critical-kicker">◇ 關鍵事件</div><h3>'+esc(h)+'</h3><p>'+esc(p?p.title:s.lastDecision?'最近的抉擇：'+s.lastDecision.choice+' · '+s.lastDecision.date:'日常生活交由主人翁自主發展，只有真正重要的事件才會需要你決定。')+'</p></div><div class="critical-count"><span>'+s.playerDecisions+' 次玩家抉擇</span><span>'+s.routineDecisions+' 次日常自主決定</span></div></section>';
 }
+let strategyFilter='感情';
+function marketPanel(market){
+ return panel('行業需求觀測', '<p class="fine">虛構未來市場指數，0–100；反映目前機會，不保證未來收入。選科前可比較。</p><div class="market-grid">'+market.map(m=>'<div class="market-item">'+gauge(m.name,m.demand)+'<div class="fine">入學門檻 '+m.min+' · 月學費 '+money(m.fee)+'</div></div>').join('')+'</div>');
+}
+function strategyPage(){
+ const v=E.strategyProfile(s),r=v.romance,f=v.family,w=v.work,a=E.age(s),groups=['學習','感情','家庭','寵物','事業','生活'].filter(g=>v.actions.some(x=>x.group===g));
+ if(!groups.includes(strategyFilter)&&strategyFilter!=='市場')strategyFilter=groups[0]||'市場';
+ const pips='<div class="strategy-pips" aria-label="'+v.points+' / '+v.max+' 行動點">'+Array.from({length:3},(_,i)=>'<span class="'+(i<v.points?'filled':'')+'"></span>').join('')+'</div>';
+ const hero='<section class="panel strategy-hero"><div><div class="panel-head"><h2>人生策略</h2><small>'+E.date(s)+' · '+a+'歲</small></div><div class="budget-label">本月行動點 <strong>'+v.points+' / '+v.max+'</strong></div>'+pips+'<p class="fine">'+(a<13?'童年日常由角色及家庭自主發展；13歲起解鎖主動策略。':'每月補充 3 點，個別行動需 1–2 點；未使用行動點不累積。')+'</p></div><div class="strategy-wallet"><span class="fine">可支配資產</span><h3>'+money(s.wealth)+'</h3>'+btn('next-month','下一個月 ›','primary')+'</div></section>';
+ let status='';
+ if(strategyFilter==='學習'){status=dataRow('現時成績',Math.round(s.story.school.grade)+' / 100')+dataRow('出席率',Math.round(s.story.school.attendance)+'%')+dataRow('公開試',v.exam?v.exam.score+' / 100':'尚未應考')+dataRow('目前路線',s.story.school.route+' '+(s.story.school.subject||''));}
+ if(strategyFilter==='感情'){status=dataRow('感情狀況',r.partner?(s.life.married?'已婚 · ':'拍拖 · ')+r.partner:r.crush?'暗戀 · '+r.crush:'單身')+(r.partner?gauge('親密度',r.close)+gauge('信任',r.trust)+dataRow('共同興趣',r.shared.join('、')||'尚未建立')+(r.affair?'<p class="risk-note">感情失信的後果尚未揭發。</p>':''):'<p class="fine">好感、性格及對方意願都會影響發展。</p>');}
+ if(strategyFilter==='家庭'){status=dataRow('結婚偏好',r.marriagePreference)+dataRow('子女偏好',f.preference)+dataRow('原生家庭照顧安排',f.careMode)+dataRow('家庭計劃',f.due?f.plan.route+' · 預計 '+f.due:'目前未有')+dataRow('在世子女',s.npcs.filter(x=>x.alive&&x.relation==='子女').length+' 人');}
+ if(strategyFilter==='寵物'){status=dataRow('每月照顧開支',money(v.petCost))+(!v.pets.length?'<p class="fine">目前沒有寵物。</p>':v.pets.map(p=>'<div class="pet-status"><strong>'+esc(p.name)+' · '+esc(p.type)+(p.alive?'':' · 已離世')+'</strong><div class="fine">'+Math.floor(p.months/12)+'歲'+(p.alive?' · 每月 '+money(p.monthly):'')+'</div>'+(p.alive?gauge('健康',p.health)+gauge('親密度',p.bond):'')+'</div>').join(''));}
+ if(strategyFilter==='事業'){status=w.key?dataRow('工作文化',w.culture)+dataRow('上司',w.bossName)+dataRow('同事',w.peerName)+gauge('工作表現',w.performance)+gauge('上司關係',w.boss)+gauge('團隊關係',w.team)+gauge('職業信用',w.integrity)+(w.rumor?'<p class="risk-note">失信事件可能在日後被追究。</p>':''):dataRow('目前工作',s.role)+gauge('求職準備度',w.search);}
+ if(strategyFilter==='生活'){status=gauge('健康',s.stats.health)+gauge('幸福',s.stats.happy)+gauge('壓力',s.stats.stress);}
+ const choices=v.actions.filter(x=>x.group===strategyFilter);
+ const tabs='<div class="strategy-tabs" aria-label="策略分類">'+[...groups,'市場'].map(g=>btn('strategy-filter',g,g===strategyFilter?'active':'','data-filter="'+g+'"')).join('')+'</div>';
+ const cards=choices.map(x=>'<article class="strategy-card '+(!x.enabled?'locked':'')+'"><div class="strategy-card-top"><h3>'+esc(x.title)+'</h3><span class="ap">'+x.points+' AP</span></div><p>'+esc(x.desc)+'</p><div class="strategy-card-bottom"><span class="fine">'+(x.cost?money(x.cost):'無金錢開支')+'</span>'+btn('strategy-action',x.enabled?'執行':'鎖定 · '+esc(x.reason),x.enabled?'':'disabled','data-strategy="'+esc(x.id)+'"'+(!x.enabled?' disabled':'') )+'</div></article>').join('');
+ return statusHeader()+'<div class="page-area strategy-page">'+hero+tabs+(strategyFilter==='市場'?marketPanel(v.market):'<div class="strategy-layout">'+panel('目前狀況',status,'','strategy-status')+panel('可用行動',cards?'<div class="strategy-grid">'+cards+'</div>':'<p class="fine">目前未有可用行動。</p>','','strategy-options')+'</div>')+panel('最近策略紀錄',v.history.length?v.history.slice(0,5).map(x=>'<div class="history-event"><strong>'+esc(x.title)+'</strong><div class="fine">'+esc(x.date)+' · '+esc(x.group)+'</div><p>'+esc(x.body)+'</p></div>').join(''):'<p class="fine">尚未執行主動策略。</p>',v.total+' 次玩家行動')+'</div>'+foot();
+}
+function runStrategy(id){const result=E.performStrategy(s,id);paused=true;save();render();toast(result.message);}
+function selectChoice(index){if(!s?.pending)return;const isAdmission=!!s.pending.admission,manual=paused;if(E.resolve(s,index)){paused=isAdmission||manual;if(isAdmission){view='strategy';strategyFilter='學習';}save();render();}}
+
 function criticalModal(){
  const p=s.pending;
- return '<div class="critical-overlay"><section class="critical-modal" role="dialog" aria-modal="true" aria-labelledby="critical-title"><div class="critical-top"><span>◇ 重要人生事件</span><span>時間暫停 ┃ '+esc(p.date)+' · '+E.age(s)+'歲</span></div><h2 id="critical-title">'+esc(p.title)+'</h2><p class="critical-body">'+esc(p.body)+'</p><div class="critical-thought"><div class="fine">'+(E.age(s)<4?'照顧者的心聲':'主人翁此刻的心聲')+'</div><p>「'+esc(p.thought||E.thought(s,p))+'」</p></div><div class="critical-prompt">請作出一個選擇'+(E.age(s)<4?'（以家人／照顧者身份）':'')+'</div><div class="choice-row">'+p.options.map((o,i)=>btn('choice','<span class="choice-k">'+(i?'B':'A')+'</span><span>'+esc(o.label)+'</span>','choice','data-choice="'+i+'"')).join('')+'</div><p class="event-foot">抉擇的影響或在多年後顯現。選擇後，人生將繼續。'+(E.age(s)<4?' 此選擇由照顧者作出。':'')+'</p></section></div>';
+ return '<div class="critical-overlay"><section class="critical-modal" role="dialog" aria-modal="true" aria-labelledby="critical-title"><div class="critical-top"><span>◇ 重要人生事件</span><span>時間暫停 ┃ '+esc(p.date)+' · '+E.age(s)+'歲</span></div><h2 id="critical-title">'+esc(p.title)+'</h2><p class="critical-body">'+esc(p.body)+'</p><div class="critical-thought"><div class="fine">'+(E.age(s)<4?'照顧者的心聲':'主人翁此刻的心聲')+'</div><p>「'+esc(p.thought||E.thought(s,p))+'」</p></div><div class="critical-prompt">請作出一個選擇'+(E.age(s)<4?'（以家人／照顧者身份）':'')+'</div><div class="choice-row '+(p.admission?'admission-choice':'')+'">'+p.options.map((o,i)=>btn('choice','<span class="choice-k">'+String.fromCharCode(65+i)+'</span><span>'+esc(o.label)+(o.admission?'<small class="admission-details">'+esc(o.admission.desc||'')+'<br>門檻 '+o.admission.min+' · 月費 '+money(o.admission.fee)+(o.admission.demand!==undefined?' · 需求 '+o.admission.demand+'/100':'')+'</small>':o.job?'<small class="admission-details">基準月薪 '+money(o.pay)+'</small>':'')+'</span>','choice','data-choice="'+i+'"')).join('')+'</div>'+(p.admission?.locked?.length?'<details class="locked-courses"><summary>未達門檻的課程（'+p.admission.locked.length+'）</summary><p>'+p.admission.locked.map(x=>esc(x.name)+' '+x.min+'分').join('、')+'</p></details>':'')+'<p class="event-foot">抉擇的影響或在多年後顯現。選擇後，人生將繼續。'+(E.age(s)<4?' 此選擇由照顧者作出。':'')+'</p></section></div>';
 }
 function newsArea(full=false){
  const filters=['全部','全球','本地','身邊','重大','個人'];
@@ -74,7 +98,7 @@ function life(){return statusHeader()+'<div class="life-board">'+lifeCard()+diar
 function diaryPage(){return statusHeader()+'<div class="page-area diary-page">'+diaryArea(true)+'</div>'+foot();}
 function journalPage(){
  let list=s.journal.filter(n=>journalFilter==='全部'||n.type===journalFilter);
- return statusHeader()+'<div class="page-area">'+panel('人生紀錄','<div class="news-tabs">'+['全部','決策','日常','里程碑','世界','關係','因果'].map(f=>btn('journal-filter',esc(f),f===journalFilter?'active':'','data-filter="'+esc(f)+'"')).join('')+'</div>'+list.map(j=>'<article class="log-entry"><div class="log-meta"><span>'+esc(j.date)+'</span><span>'+j.age+'歲</span><span>'+esc(j.type)+'</span></div><h3>'+esc(j.title)+'</h3><p>'+esc(j.body)+'</p></article>').join(''))+'</div>'+foot();
+ return statusHeader()+'<div class="page-area">'+panel('人生紀錄','<div class="news-tabs">'+['全部','策略','決策','日常','里程碑','世界','關係','因果'].map(f=>btn('journal-filter',esc(f),f===journalFilter?'active':'','data-filter="'+esc(f)+'"')).join('')+'</div>'+list.map(j=>'<article class="log-entry"><div class="log-meta"><span>'+esc(j.date)+'</span><span>'+j.age+'歲</span><span>'+esc(j.type)+'</span></div><h3>'+esc(j.title)+'</h3><p>'+esc(j.body)+'</p></article>').join(''))+'</div>'+foot();
 }
 function peoplePage(){return statusHeader()+'<div class="page-area">'+panel('人物關係',personRows(true),'他們擁有自己的人生 · '+s.npcs.length+'人')+'</div>'+foot()}
 function profilePage(){
@@ -96,12 +120,12 @@ function settingsPage(){return statusHeader()+'<div class="page-area two-cols">'
  '<div class="settings-row"><div><strong>掃描線</strong><div class="fine">關閉可獲得更清晰的閱讀畫面</div></div>'+btn('scan',prefs.scan?'已啟用':'未啟用','small')+'</div>')+
  panel('存檔管理','<p class="description">遊戲進度會自動保存在目前瀏覽器。關閉頁面不會在背景繼續模擬。</p><div class="actions">'+btn('save','手動儲存')+btn('export','匯出存檔')+btn('import','匯入存檔')+'</div><div class="actions">'+btn('archive','人生檔案庫')+btn('new','開啟新人生','danger')+'</div>')+'</div>'+foot()}
 function archivePage(){const list=archive.length?archive.map((a,i)=>'<div class="arch-row"><div><h3>'+esc(a.name)+' · '+a.age+'歲</h3><div class="fine">'+esc(a.birth)+' — '+esc(a.death)+'　｜　'+esc(a.location)+'　｜　'+esc(a.theme)+'</div></div>'+btn('arch-detail','回顧','small','data-index="'+i+'"')+'</div>').join(''):'<p class="description muted">尚未完成任何人生。每次生命結束後，回憶錄將保存於此。</p>';return head('人生檔案庫')+'<div class="page-area">'+panel('已完成的人生',list,'最近 '+archive.length+' 世')+'<div class="actions">'+btn('back','返回')+btn('setup','新人生','primary')+'</div></div>'+foot()}
-function endPage(){const a=E.summary(s);return head('人生終章')+'<div class="page-area">'+panel('人生回憶錄','<div class="life-end"><h2>'+esc(a.name)+'的一生</h2><p>'+esc(s.death.reason)+'</p><div class="fine">'+esc(a.birth)+'年出生於'+esc(a.location)+' · '+esc(a.death)+'離世</div></div><hr><div class="summary-grid">'+[['享年',a.age+'歲'],['關鍵抉擇',a.decisions],['自主日常',a.routine||0],['玩家決定',a.player||0],['人生關鍵詞',a.theme],['最後職業',a.role],['人際連結',a.relations+'人'],['最後財富',money(a.wealth)]].map(x=>'<div class="summary-stat"><span class="fine">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>')+panel('生命中的片段',a.last.map(x=>'<article class="log-entry"><div class="fine">'+esc(x.date)+' · '+esc(x.type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p></article>').join(''))+'<div class="actions">'+btn('setup','開啟下一世','primary')+btn('archive','人生檔案庫')+btn('export','匯出存檔')+'</div></div>'+foot()}
+function endPage(){const a=E.summary(s);return head('人生終章')+'<div class="page-area">'+panel('人生回憶錄','<div class="life-end"><h2>'+esc(a.name)+'的一生</h2><p>'+esc(s.death.reason)+'</p><div class="fine">'+esc(a.birth)+'年出生於'+esc(a.location)+' · '+esc(a.death)+'離世</div></div><hr><div class="summary-grid">'+[['享年',a.age+'歲'],['關鍵抉擇',a.decisions],['自主日常',a.routine||0],['玩家決定',a.player||0],['策略行動',a.strategyActions||0],['人生關鍵詞',a.theme],['最後職業',a.role],['人際連結',a.relations+'人'],['最後財富',money(a.wealth)]].map(x=>'<div class="summary-stat"><span class="fine">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>')+panel('生命中的片段',a.last.map(x=>'<article class="log-entry"><div class="fine">'+esc(x.date)+' · '+esc(x.type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p></article>').join(''))+'<div class="actions">'+btn('setup','開啟下一世','primary')+btn('archive','人生檔案庫')+btn('export','匯出存檔')+'</div></div>'+foot()}
 let lastCritical='';
 function render(){
  const newsScroll=$('news-list')?.scrollTop||0,diaryScroll=$('diary-list')?.scrollTop||0;
  const focus=document.activeElement?.dataset?.action;
- const fn={setup,life,diary:diaryPage,journal:journalPage,people:peoplePage,profile:profilePage,world:worldPage,settings:settingsPage,archive:archivePage,end:endPage}[view]||setup;
+ const fn={setup,life,strategy:strategyPage,diary:diaryPage,journal:journalPage,people:peoplePage,profile:profilePage,world:worldPage,settings:settingsPage,archive:archivePage,end:endPage}[view]||setup;
  const showCritical=!!(s?.pending&&s.active&&gameViews.includes(view)&&(!prefs.auto||paused));
  const id=showCritical?s.pending.id+'-'+s.month:'';
  root.innerHTML='<div class="game-content" '+(showCritical?'inert':'')+'>'+fn()+'</div>'+(showCritical?criticalModal():'');
@@ -119,7 +143,7 @@ function captureEnd(){
 function step(){if(!s||!s.active||s.pending)return;E.tick(s);if(!s.active)captureEnd();else if(s.pending&&view!=='life'&&!prefs.auto)view='life';save();render();}
 function autoSelect(){if(!s?.pending)return;E.resolve(s,E.autoOption(s,s.pending),'auto');save();render();}
 function arm(){clearInterval(clock);clock=setInterval(()=>{if(!s||pageHidden||modalOpen||paused||['setup','archive','end','settings'].includes(view))return;if(s.pending){if(prefs.auto)autoSelect();return;}step();},Math.max(160,5000/prefs.speed))}
-function navigate(v){view=v;render();window.scrollTo({top:0,behavior:'instant'});}
+function navigate(v){if(v==='strategy')paused=true;view=v;render();window.scrollTo({top:0,behavior:'instant'});}
 let archiveReturn='setup';
 function modal(title,body,buttons){
  modalOpen=true;$('overlay').innerHTML='<div class="modal-back" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><h2>'+esc(title)+'</h2>'+body+'<div class="actions">'+buttons+'</div></section></div>'; $('overlay').querySelector('button')?.focus();
@@ -138,12 +162,16 @@ function action(a,b){
  case 'resume':if(s){paused=true;navigate(s.active?'life':'end')}break;
  case 'nav':navigate(b.dataset.view);break;
  case 'filter':filter=b.dataset.filter;render();break;
+ case 'strategy-filter':strategyFilter=b.dataset.filter;render();break;
+ case 'next-month':if(s?.active&&!s.pending){paused=true;step();}break;
+ case 'strategy-action':{const id=b.dataset.strategy,ac=E.strategyActions(s).find(x=>x.id===id);if(!ac?.enabled)break;if(['affair','work-slander','breakup','propose','children','adopt-child','cat','dog'].includes(id))modal(ac.title,'<p>'+esc(ac.desc)+'</p><p>'+ac.points+' AP · '+money(ac.cost)+'</p>',btn('close-modal','取消')+btn('strategy-confirm','確認執行','primary','data-strategy="'+esc(id)+'"'));else runStrategy(id);break;}
+ case 'strategy-confirm':closeModal();runStrategy(b.dataset.strategy);break;
  case 'journal-filter':journalFilter=b.dataset.filter;render();break;
  case 'pause':if(s?.active&&!s.pending){paused=!paused;render();save()}break;
  case 'advance':if(s?.active&&!s.pending){E.advance(s);if(!s.active)captureEnd();else if(s.pending)view='life';save();render();}break;
- case 'choice':if(s?.pending&&E.resolve(s,Number(b.dataset.choice))){paused=false;save();render();}break;
+ case 'choice':selectChoice(Number(b.dataset.choice));break;
  case 'save':save();toast(saveWarn?'本機儲存不可用，請匯出存檔。':'已保存目前人生。');break;
- case 'auto':prefs.auto=!prefs.auto;pref();render();toast(prefs.auto?'自主人生已啟用。':'已改為手動雙選擇。');break;
+ case 'auto':prefs.auto=!prefs.auto;if(prefs.auto&&view!=='strategy')paused=false;pref();render();toast(prefs.auto?'自主人生已啟用。':'已改為手動關鍵抉擇。');break;
  case 'scan':prefs.scan=!prefs.scan;pref();render();break;
  case 'new':case 'setup':doSetup();break;
  case 'confirm-setup':newSetup();break;
@@ -173,6 +201,6 @@ $('import-file').addEventListener('change',async e=>{
 });
 document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;if(pageHidden)save()});
 window.addEventListener('pagehide',save);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalOpen)closeModal();if(e.target.matches('input,select,textarea')||modalOpen||!gameViews.includes(view))return;if(s?.pending&&['a','b','1','2'].includes(e.key.toLowerCase())){e.preventDefault();E.resolve(s,['a','1'].includes(e.key.toLowerCase())?0:1);paused=false;save();render();}else if(e.code==='Space'&&!s?.pending&&!e.target.matches('button')){e.preventDefault();paused=!paused;render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalOpen)closeModal();if(e.target.matches('input,select,textarea')||modalOpen||!gameViews.includes(view))return;if(s?.pending&&/^[a-z1-9]$/i.test(e.key)){const i=/^[1-9]$/.test(e.key)?Number(e.key)-1:e.key.toLowerCase().charCodeAt(0)-97;if(i<s.pending.options.length){e.preventDefault();selectChoice(i);}}else if(e.code==='Space'&&!s?.pending&&!e.target.matches('button')){e.preventDefault();paused=!paused;render();}});
 pref();render();arm();
 })();
